@@ -42,29 +42,28 @@ export function SectionFrame({
         }`}
       >
         {/* Editorial Section Header */}
-        <header className="border-b border-alabaster/15 pb-8 md:pb-10">
-          <div className="mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-slateMuted">
-            <span className="text-limeAccent">{index}</span>
-            <span className="text-alabaster/25">/</span>
+        <header className="relative border-b border-alabaster/20 pb-10 md:pb-14">
+          <div className="mb-7 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-slateMuted">
+            <span className="rounded-full border border-limeAccent/50 px-3 py-1 text-limeAccent">{index}</span>
             <span>{eyebrow}</span>
           </div>
 
-          <h1 className="font-display text-3xl font-normal tracking-editorial text-alabaster sm:text-4xl md:text-[3.1rem] md:leading-[1.06]">
+          <h1 className="max-w-[13ch] font-display text-[clamp(2.9rem,5vw,5.25rem)] font-medium leading-[1.02] tracking-[-0.06em] text-alabaster">
             {title}
           </h1>
 
           {lead && (
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-alabaster/75 md:text-lg">
+            <p className="mt-7 max-w-[39rem] border-l-2 border-limeAccent/70 pl-5 text-base leading-[1.7] text-alabaster/80 md:text-lg">
               {lead}
             </p>
           )}
         </header>
 
         {/* Main Section Body */}
-        <div className="pt-10 md:pt-12">{children}</div>
+        <div className="pt-12 md:pt-16 [&_p]:max-w-[70ch]">{children}</div>
 
         {/* Sequential Editorial Footer Navigation */}
-        <footer className="mt-20 border-t border-alabaster/12 pt-8">
+        <footer className="mt-24 border-t border-alabaster/20 pt-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             {prev ? (
               <Link

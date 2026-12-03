@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, MoveHorizontal } from "lucide-react";
+import { MoveHorizontal } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import {
   azimuthToNavSection,
@@ -74,27 +74,31 @@ export default function HomePage() {
   const formattedAzimuth = String(Math.round(azimuthDeg)).padStart(3, "0");
 
   return (
-    <section className="relative flex min-h-[100dvh] w-full flex-col justify-between px-5 pb-7 pt-24 md:px-10 md:pb-10 md:pt-28">
+    <section className="relative flex min-h-[100dvh] w-full flex-col justify-between px-5 pb-7 pt-28 md:px-10 md:pb-10 md:pt-32">
       {/* Top / Mid editorial identity block — restrained, generous negative space */}
-      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between md:flex-row md:items-start">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between gap-10 md:flex-row md:items-start">
         {/* Left Identity Column */}
-        <div className="max-w-sm md:pt-8 lg:max-w-md">
-          <p className="mono-label mb-5 flex items-center gap-2.5 text-slateMuted">
-            <span className="inline-block h-px w-5 bg-alabaster/30" />
-            <span>RESEARCH PORTFOLIO · CATANIA, IT</span>
+        <div className="pointer-events-auto max-w-[35rem] rounded-2xl border border-alabaster/10 bg-obsidian/80 p-5 backdrop-blur-lg md:rounded-none md:border-0 md:bg-transparent md:p-0 md:pt-8 md:backdrop-blur-none">
+          <p className="mono-label mb-7 flex items-center gap-3 text-limeAccent">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-limeAccent" />
+            <span>Computer vision / Multimodal AI</span>
           </p>
 
-          <h1 className="font-display text-3xl font-normal tracking-editorial text-alabaster sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
+          <h1 className="font-display text-[clamp(3.35rem,7.2vw,7.2rem)] font-medium leading-[0.91] tracking-[-0.075em] text-alabaster">
             {PROFILE.name}
           </h1>
 
-          <p className="mt-5 font-display text-lg font-light leading-snug text-alabaster/90 md:text-[1.3rem]">
-            &ldquo;{PROFILE.statement}&rdquo;
+          <p className="mt-8 max-w-[31rem] font-display text-xl font-light leading-[1.3] tracking-[-0.025em] text-alabaster md:text-[1.65rem]">
+            {PROFILE.statement}
           </p>
 
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-slateMuted">
+          <p className="mt-4 max-w-[27rem] text-base leading-relaxed text-slateMuted">
             {PROFILE.supportingStatement}
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/research" className="rounded-full bg-limeAccent px-5 py-3 text-sm font-medium text-obsidian transition-transform hover:-translate-y-0.5">Explore research</Link>
+            <Link href="/about" className="rounded-full border border-alabaster/30 bg-obsidian/50 px-5 py-3 text-sm font-medium text-alabaster transition-colors hover:border-alabaster">About me</Link>
+          </div>
         </div>
 
         {/* Right Technical Readout — subtle sculpture telemetry & active configuration */}
@@ -136,7 +140,7 @@ export default function HomePage() {
       </div>
 
       {/* Bottom Interactive Perspective Navigation & Rotational Hint */}
-      <div className="mx-auto w-full max-w-[1440px]">
+      <div className="pointer-events-auto mx-auto mt-16 w-full max-w-[1440px] md:mt-8">
         {/* Interactive hint & live aligned CTA */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -153,17 +157,8 @@ export default function HomePage() {
             </span>
           </div>
 
-          <Link
-            href={alignedMeta.href}
-            className="pointer-events-auto group inline-flex items-center gap-2.5 border border-alabaster/20 bg-obsidian/70 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-limeAccent hover:text-limeAccent"
-          >
-            <span>
-              Enter {alignedMeta.index} / {alignedMeta.label}
-            </span>
-            <ArrowUpRight
-              size={13}
-              className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
+          <Link href={alignedMeta.href} className="rounded-full border border-limeAccent/50 bg-obsidian/75 px-4 py-2 text-sm text-limeAccent transition-colors hover:bg-limeAccent hover:text-obsidian">
+            Open {alignedMeta.label}
           </Link>
         </div>
 
@@ -172,7 +167,7 @@ export default function HomePage() {
           role="region"
           aria-label="Interactive section alignment dial"
           onMouseLeave={() => setPreviewSection(null)}
-          className="pointer-events-auto grid grid-cols-2 border-t border-alabaster/15 sm:grid-cols-3 lg:grid-cols-6"
+          className="glass-panel grid grid-cols-2 overflow-hidden rounded-2xl border border-alabaster/15 sm:grid-cols-3 lg:grid-cols-6"
         >
           {NAV_SECTIONS.map((sec) => {
             const isAligned = alignedMeta.id === sec.id;
@@ -183,10 +178,10 @@ export default function HomePage() {
                   setPreviewSection(sec.id);
                   requestAzimuth(sec.azimuthCenter);
                 }}
-                className={`group relative flex flex-col justify-between border-b border-r border-alabaster/10 px-3.5 py-3 transition-colors last:border-r-0 lg:border-b-0 ${
+                className={`group relative flex min-h-[108px] flex-col justify-between border-b border-r border-alabaster/10 px-4 py-4 transition-colors last:border-r-0 lg:border-b-0 ${
                   isAligned
-                    ? "bg-alabaster/[0.04]"
-                    : "hover:bg-alabaster/[0.025]"
+                    ? "bg-limeAccent/[0.09]"
+                    : "hover:bg-alabaster/[0.06]"
                 }`}
               >
                 {/* Top active precision indicator bar */}
@@ -206,13 +201,7 @@ export default function HomePage() {
                   >
                     {sec.index} · {String(sec.azimuthCenter).padStart(3, "0")}°
                   </span>
-                  <Link
-                    href={sec.href}
-                    className="font-mono text-[10px] uppercase tracking-[0.12em] text-slateMuted transition-colors group-hover:text-alabaster"
-                    aria-label={`Open ${sec.label} section`}
-                  >
-                    <ArrowUpRight size={12} />
-                  </Link>
+                  <span className="h-1.5 w-1.5 rounded-full bg-alabaster/25 transition-colors group-hover:bg-limeAccent" aria-hidden="true" />
                 </div>
 
                 <Link
@@ -220,7 +209,7 @@ export default function HomePage() {
                   className="mt-2 block focus-visible:outline-limeAccent"
                 >
                   <span
-                    className={`block font-display text-sm tracking-tight transition-colors ${
+                    className={`block font-display text-lg tracking-tight transition-colors ${
                       isAligned
                         ? "text-alabaster"
                         : "text-alabaster/75 group-hover:text-alabaster"

@@ -9,12 +9,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "#101114",
-        surface: "#15171C",
-        elevated: "#1A1D24",
-        alabaster: "#E9E7DF",
-        slateMuted: "#858991",
-        limeAccent: "#B9E66A",
+        obsidian: "#0C1015",
+        surface: "#131A20",
+        elevated: "#1A242B",
+        alabaster: "#F2F3ED",
+        slateMuted: "#A0A9AE",
+        limeAccent: "#C5F178",
       },
       fontFamily: {
         display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],

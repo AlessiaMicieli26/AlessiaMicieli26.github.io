@@ -20,11 +20,11 @@ export function SiteHeader() {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${
         isHome
-          ? "bg-transparent"
-          : "border-b border-alabaster/10 bg-obsidian/85 backdrop-blur-[2px]"
+          ? "bg-obsidian/45 backdrop-blur-xl"
+          : "border-b border-alabaster/10 bg-obsidian/90 backdrop-blur-xl"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:h-20 md:px-10">
+      <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between px-5 md:h-20 md:px-10">
         {/* Left: Wordmark & active section index */}
         <div className="flex items-center gap-5">
           <Link
@@ -36,8 +36,8 @@ export function SiteHeader() {
             className="group flex items-center gap-3 focus-visible:outline-limeAccent"
             aria-label="Alessia Micieli — Return to homepage sculpture"
           >
-            <span className="inline-block h-2 w-2 rounded-full border border-alabaster/50 transition-colors duration-300 group-hover:border-limeAccent group-hover:bg-limeAccent" />
-            <span className="font-display text-xs font-medium tracking-[0.2em] text-alabaster md:text-[13px]">
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-limeAccent shadow-[0_0_16px_rgba(197,241,120,0.5)]" />
+            <span className="font-display text-sm font-semibold tracking-[0.12em] text-alabaster md:text-base">
               ALESSIA MICIELI
             </span>
           </Link>
@@ -54,7 +54,7 @@ export function SiteHeader() {
         {/* Right: Accessible conventional navigation + dynamic Home button on inner pages */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 lg:flex"
+          className="hidden items-center gap-5 lg:flex"
         >
           {!isHome && (
             <Link
@@ -82,7 +82,7 @@ export function SiteHeader() {
                 onMouseLeave={() => {
                   if (isHome) setPreviewSection(null);
                 }}
-                className={`group relative py-1 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 ${
+                className={`group relative py-1 font-mono text-xs uppercase tracking-[0.08em] transition-colors duration-200 ${
                   active
                     ? "text-alabaster"
                     : "text-slateMuted hover:text-alabaster"
