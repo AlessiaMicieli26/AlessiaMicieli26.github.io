@@ -183,7 +183,7 @@ export function createMachinedRingGeometry(
 
 /**
  * Razor-thin machined inlay band nestled inside the outer recessed groove of each ring.
- * Carries subtle metallic highlight normally and calibrated electric lime accent on Projects / hover.
+ * Carries subtle metallic highlight normally and warm orange accent on Projects / hover.
  */
 export function createRingInlayGeometry(
   radius: number,

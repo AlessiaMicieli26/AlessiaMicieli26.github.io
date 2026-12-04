@@ -97,7 +97,7 @@ export function SculptureFallback() {
               ry="42"
               transform="rotate(42)"
               strokeWidth="4"
-              stroke={visualSection === "projects" ? "#B9E66A" : "url(#ringMetal)"}
+              stroke={visualSection === "projects" ? "#DD7A4A" : "url(#ringMetal)"}
               className="cursor-pointer transition-opacity hover:opacity-100"
               opacity={visualSection === "projects" ? 1 : 0.78}
               onClick={() => isHome && router.push(NAV_SECTIONS[3].href)}

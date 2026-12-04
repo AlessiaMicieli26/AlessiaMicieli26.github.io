@@ -58,7 +58,7 @@ export default function AboutPage() {
           <div className="mt-6 flex flex-wrap gap-2.5">
             <Link
               href="/contact#cv"
-              className="inline-flex items-center gap-1.5 border border-limeAccent/45 bg-limeAccent/[0.06] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-limeAccent transition-colors hover:border-limeAccent hover:bg-limeAccent/15"
+              className="inline-flex items-center gap-1.5 border border-emberAccent/45 bg-emberAccent/[0.06] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-emberAccent transition-colors hover:border-emberAccent hover:bg-emberAccent/15"
             >
               <Eye size={11} />
               <span>View CV</span>
@@ -66,7 +66,7 @@ export default function AboutPage() {
             <a
               href={cvUrl}
               download={PROFILE.contact.cvFileName}
-              className="inline-flex items-center gap-1.5 border border-alabaster/20 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/85 transition-colors hover:border-limeAccent hover:text-limeAccent"
+              className="inline-flex items-center gap-1.5 border border-alabaster/20 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/85 transition-colors hover:border-emberAccent hover:text-emberAccent"
             >
               <Download size={11} />
               <span>CV PDF</span>
@@ -89,7 +89,7 @@ export default function AboutPage() {
               key={idx}
               className="grid grid-cols-1 gap-2 border-l border-alabaster/20 pl-5 md:grid-cols-12"
             >
-              <span className="font-mono text-xs text-limeAccent md:col-span-1">
+              <span className="font-mono text-xs text-emberAccent md:col-span-1">
                 0{idx + 1}
               </span>
               <p className="text-[15px] leading-relaxed text-alabaster/85 md:col-span-11">
@@ -106,7 +106,7 @@ export default function AboutPage() {
           <h2 className="mono-label text-slateMuted">01.3 / Pillars</h2>
           <Link
             href="/research"
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster/75 transition-colors hover:text-limeAccent"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster/75 transition-colors hover:text-emberAccent"
           >
             Full Research Agenda
             <ArrowUpRight size={12} />
@@ -121,7 +121,7 @@ export default function AboutPage() {
                 i % 2 === 0 ? "sm:border-r sm:pr-8" : "sm:pl-8"
               }`}
             >
-              <span className="font-mono text-[11px] text-limeAccent">
+              <span className="font-mono text-[11px] text-emberAccent">
                 {pillar.index}
               </span>
               <h3 className="mt-2 font-display text-lg font-normal text-alabaster">
@@ -145,7 +145,7 @@ export default function AboutPage() {
               className="grid grid-cols-1 gap-4 py-7 md:grid-cols-12"
             >
               <div className="md:col-span-4">
-                <p className="font-mono text-xs tracking-[0.1em] text-limeAccent/90">
+                <p className="font-mono text-xs tracking-[0.1em] text-emberAccent/90">
                   {entry.period}
                 </p>
                 <p className="mt-1 font-mono text-[11px] text-slateMuted">

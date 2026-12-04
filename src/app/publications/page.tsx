@@ -69,7 +69,7 @@ export default function PublicationsPage() {
               >
                 {f.label}
                 {active && (
-                  <span className="absolute inset-x-0 bottom-0 h-px bg-limeAccent" />
+                  <span className="absolute inset-x-0 bottom-0 h-px bg-emberAccent" />
                 )}
               </button>
             );
@@ -99,7 +99,7 @@ export default function PublicationsPage() {
                   <span className="font-mono text-sm tabular-nums text-alabaster">
                     {pub.year}
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-limeAccent">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-emberAccent">
                     {pub.venueShort}
                   </span>
                 </div>
@@ -111,7 +111,7 @@ export default function PublicationsPage() {
                     className={`mt-3 inline-block border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${
                       pub.type === "collaboration"
                         ? "border-alabaster/25 bg-alabaster/[0.04] text-alabaster/80"
-                        : "border-limeAccent/45 bg-limeAccent/[0.06] text-limeAccent"
+                        : "border-emberAccent/45 bg-emberAccent/[0.06] text-emberAccent"
                     }`}
                   >
                     {pub.roleBadge}
@@ -140,7 +140,7 @@ export default function PublicationsPage() {
                         <span
                           className={
                             isSelf
-                              ? "border-b border-limeAccent/50 font-medium text-alabaster"
+                              ? "border-b border-emberAccent/50 font-medium text-alabaster"
                               : "text-alabaster/70"
                           }
                         >
@@ -166,7 +166,7 @@ export default function PublicationsPage() {
                     }
                     className={`font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
                       showAbstract
-                        ? "text-limeAccent"
+                        ? "text-emberAccent"
                         : "text-alabaster/80 hover:text-alabaster"
                     }`}
                   >
@@ -178,7 +178,7 @@ export default function PublicationsPage() {
                       href={pub.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-alabaster/80 transition-colors hover:text-limeAccent"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-alabaster/80 transition-colors hover:text-emberAccent"
                     >
                       <span>arXiv / Link</span>
                       <ArrowUpRight size={12} />
@@ -190,7 +190,7 @@ export default function PublicationsPage() {
                       href={pub.pdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-alabaster/80 transition-colors hover:text-limeAccent"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-alabaster/80 transition-colors hover:text-emberAccent"
                     >
                       <FileText size={11} />
                       <span>PDF</span>
@@ -200,7 +200,7 @@ export default function PublicationsPage() {
                   {pub.projectSlug && pub.projectName && (
                     <Link
                       href={`/projects/${pub.projectSlug}`}
-                      className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-alabaster/80 transition-colors hover:text-limeAccent"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-alabaster/80 transition-colors hover:text-emberAccent"
                     >
                       <span>Project: {pub.projectName}</span>
                       <ArrowUpRight size={12} />
@@ -218,12 +218,12 @@ export default function PublicationsPage() {
                   <button
                     type="button"
                     onClick={() => copyBibtex(pub)}
-                    className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-slateMuted transition-colors hover:text-limeAccent"
+                    className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-slateMuted transition-colors hover:text-emberAccent"
                   >
                     {copiedId === pub.id ? (
                       <>
-                        <Check size={11} className="text-limeAccent" />
-                        <span className="text-limeAccent">Copied</span>
+                        <Check size={11} className="text-emberAccent" />
+                        <span className="text-emberAccent">Copied</span>
                       </>
                     ) : (
                       <>

@@ -33,7 +33,7 @@ export default function HomePage() {
     ? NAV_SECTIONS.find((s) => s.id === previewSection) ?? NAV_SECTIONS[0]
     : azimuthToNavSection(azimuthDeg);
 
-  const visualPreset = SCULPTURE_PRESETS[previewSection ?? "home"];
+  const visualPreset = SCULPTURE_PRESETS[alignedMeta.id];
   const hoveredRingInfo =
     hoveredRing !== null
       ? RING_LABELS.find((r) => r.ring === hoveredRing)
@@ -79,8 +79,8 @@ export default function HomePage() {
       <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between gap-10 md:flex-row md:items-start">
         {/* Left Identity Column */}
         <div className="pointer-events-auto max-w-[35rem] rounded-2xl border border-alabaster/10 bg-obsidian/80 p-5 backdrop-blur-lg md:rounded-none md:border-0 md:bg-transparent md:p-0 md:pt-8 md:backdrop-blur-none">
-          <p className="mono-label mb-7 flex items-center gap-3 text-limeAccent">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-limeAccent" />
+          <p className="mono-label mb-7 flex items-center gap-3 text-emberAccent">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-emberAccent" />
             <span>Computer vision / Multimodal AI</span>
           </p>
 
@@ -96,7 +96,7 @@ export default function HomePage() {
             {PROFILE.supportingStatement}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/research" className="rounded-full bg-limeAccent px-5 py-3 text-sm font-medium text-obsidian transition-transform hover:-translate-y-0.5">Explore research</Link>
+            <Link href="/research" className="rounded-full bg-emberAccent px-5 py-3 text-sm font-medium text-obsidian transition-transform hover:-translate-y-0.5">Explore research</Link>
             <Link href="/about" className="rounded-full border border-alabaster/30 bg-obsidian/50 px-5 py-3 text-sm font-medium text-alabaster transition-colors hover:border-alabaster">About me</Link>
           </div>
         </div>
@@ -122,12 +122,12 @@ export default function HomePage() {
 
           <div className="mt-3 min-h-[22px]">
             {hoveredRingInfo ? (
-              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-limeAccent">
-                <span className="h-1.5 w-1.5 rounded-full bg-limeAccent" />
+              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-emberAccent">
+                <span className="h-1.5 w-1.5 rounded-full bg-emberAccent" />
                 {hoveredRingInfo.label} · CLICK TO ENTER
               </span>
             ) : isDragging ? (
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-limeAccent">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-emberAccent">
                 ALIGNED · {alignedMeta.index} {alignedMeta.label}
               </span>
             ) : (
@@ -146,7 +146,7 @@ export default function HomePage() {
           <div className="flex items-center gap-2.5">
             <MoveHorizontal
               size={14}
-              className="text-limeAccent/90"
+              className="text-emberAccent/90"
               aria-hidden="true"
             />
             <span className="mono-label text-alabaster/75">
@@ -157,7 +157,7 @@ export default function HomePage() {
             </span>
           </div>
 
-          <Link href={alignedMeta.href} className="rounded-full border border-limeAccent/50 bg-obsidian/75 px-4 py-2 text-sm text-limeAccent transition-colors hover:bg-limeAccent hover:text-obsidian">
+          <Link href={alignedMeta.href} className="rounded-full border border-emberAccent/50 bg-obsidian/75 px-4 py-2 text-sm text-emberAccent transition-colors hover:bg-emberAccent hover:text-obsidian">
             Open {alignedMeta.label}
           </Link>
         </div>
@@ -180,7 +180,7 @@ export default function HomePage() {
                 }}
                 className={`group relative flex min-h-[108px] flex-col justify-between border-b border-r border-alabaster/10 px-4 py-4 transition-colors last:border-r-0 lg:border-b-0 ${
                   isAligned
-                    ? "bg-limeAccent/[0.09]"
+                    ? "bg-emberAccent/[0.09]"
                     : "hover:bg-alabaster/[0.06]"
                 }`}
               >
@@ -188,7 +188,7 @@ export default function HomePage() {
                 <span
                   className={`absolute inset-x-0 top-0 h-[1.5px] transition-opacity duration-300 ${
                     isAligned
-                      ? "bg-limeAccent opacity-100"
+                      ? "bg-emberAccent opacity-100"
                       : "bg-alabaster/30 opacity-0 group-hover:opacity-60"
                   }`}
                 />
@@ -196,17 +196,17 @@ export default function HomePage() {
                 <div className="flex items-center justify-between">
                   <span
                     className={`font-mono text-[10px] tracking-[0.14em] ${
-                      isAligned ? "text-limeAccent" : "text-slateMuted"
+                      isAligned ? "text-emberAccent" : "text-slateMuted"
                     }`}
                   >
                     {sec.index} · {String(sec.azimuthCenter).padStart(3, "0")}°
                   </span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-alabaster/25 transition-colors group-hover:bg-limeAccent" aria-hidden="true" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-alabaster/25 transition-colors group-hover:bg-emberAccent" aria-hidden="true" />
                 </div>
 
                 <Link
                   href={sec.href}
-                  className="mt-2 block focus-visible:outline-limeAccent"
+                  className="mt-2 block focus-visible:outline-emberAccent"
                 >
                   <span
                     className={`block font-display text-lg tracking-tight transition-colors ${

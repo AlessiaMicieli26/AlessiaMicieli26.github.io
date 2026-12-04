@@ -61,7 +61,7 @@ export function CitationBox({ bibtex, plainText, doi }: CitationBoxProps) {
           >
             BibTeX
             {format === "bibtex" && (
-              <span className="absolute inset-x-0 -bottom-0.5 h-px bg-limeAccent" />
+              <span className="absolute inset-x-0 -bottom-0.5 h-px bg-emberAccent" />
             )}
           </button>
 
@@ -81,7 +81,7 @@ export function CitationBox({ bibtex, plainText, doi }: CitationBoxProps) {
           >
             Plain Text
             {format === "plain" && (
-              <span className="absolute inset-x-0 -bottom-0.5 h-px bg-limeAccent" />
+              <span className="absolute inset-x-0 -bottom-0.5 h-px bg-emberAccent" />
             )}
           </button>
 
@@ -95,12 +95,12 @@ export function CitationBox({ bibtex, plainText, doi }: CitationBoxProps) {
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-2 border border-alabaster/20 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-limeAccent hover:text-limeAccent"
+          className="inline-flex items-center gap-2 border border-alabaster/20 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-emberAccent hover:text-emberAccent"
         >
           {copied ? (
             <>
-              <Check size={12} className="text-limeAccent" />
-              <span className="text-limeAccent">Copied</span>
+              <Check size={12} className="text-emberAccent" />
+              <span className="text-emberAccent">Copied</span>
             </>
           ) : (
             <>

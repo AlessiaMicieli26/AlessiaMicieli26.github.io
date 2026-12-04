@@ -42,7 +42,7 @@ export default function ContactPage() {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
           <a
             href={`mailto:${PROFILE.contact.email}`}
-            className="font-display text-2xl font-normal tracking-tight text-alabaster transition-colors hover:text-limeAccent sm:text-3xl"
+            className="font-display text-2xl font-normal tracking-tight text-alabaster transition-colors hover:text-emberAccent sm:text-3xl"
           >
             {PROFILE.contact.email}
           </a>
@@ -50,12 +50,12 @@ export default function ContactPage() {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex items-center gap-2 border border-alabaster/20 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-limeAccent hover:text-limeAccent"
+            className="inline-flex items-center gap-2 border border-alabaster/20 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-emberAccent hover:text-emberAccent"
           >
             {copied ? (
               <>
-                <Check size={12} className="text-limeAccent" />
-                <span className="text-limeAccent">Address Copied</span>
+                <Check size={12} className="text-emberAccent" />
+                <span className="text-emberAccent">Address Copied</span>
               </>
             ) : (
               <>
@@ -108,7 +108,7 @@ export default function ContactPage() {
                 <span className="w-24 font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
                   {item.tag}
                 </span>
-                <span className="font-display text-lg text-alabaster transition-colors group-hover:text-limeAccent">
+                <span className="font-display text-lg text-alabaster transition-colors group-hover:text-emberAccent">
                   {item.label}
                 </span>
                 <span className="font-mono text-xs text-slateMuted">
@@ -117,7 +117,7 @@ export default function ContactPage() {
               </div>
               <ArrowUpRight
                 size={15}
-                className="shrink-0 text-slateMuted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-limeAccent"
+                className="shrink-0 text-slateMuted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emberAccent"
               />
             </a>
           ))}
@@ -141,7 +141,7 @@ export default function ContactPage() {
             <button
               type="button"
               onClick={() => setCvOpen((v) => !v)}
-              className="inline-flex items-center gap-2 border border-limeAccent/50 bg-limeAccent/[0.06] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-limeAccent transition-colors hover:border-limeAccent hover:bg-limeAccent/15"
+              className="inline-flex items-center gap-2 border border-emberAccent/50 bg-emberAccent/[0.06] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-emberAccent transition-colors hover:border-emberAccent hover:bg-emberAccent/15"
               aria-expanded={cvOpen}
             >
               {cvOpen ? <EyeOff size={13} /> : <Eye size={13} />}
@@ -151,7 +151,7 @@ export default function ContactPage() {
             <a
               href={cvUrl}
               download={PROFILE.contact.cvFileName}
-              className="inline-flex items-center gap-2 border border-alabaster/20 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-limeAccent hover:text-limeAccent"
+              className="inline-flex items-center gap-2 border border-alabaster/20 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-emberAccent hover:text-emberAccent"
             >
               <Download size={13} />
               <span>Download PDF</span>
@@ -178,7 +178,7 @@ export default function ContactPage() {
                 href={cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-alabaster/80 transition-colors hover:text-limeAccent"
+                className="inline-flex items-center gap-1 text-alabaster/80 transition-colors hover:text-emberAccent"
               >
                 <span>Fullscreen</span>
                 <ArrowUpRight size={11} />
@@ -199,7 +199,7 @@ export default function ContactPage() {
                 href={cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-alabaster underline decoration-alabaster/35 underline-offset-4 hover:text-limeAccent"
+                className="text-alabaster underline decoration-alabaster/35 underline-offset-4 hover:text-emberAccent"
               >
                 open the CV in a new tab
               </a>{" "}
@@ -207,7 +207,7 @@ export default function ContactPage() {
               <a
                 href={cvUrl}
                 download={PROFILE.contact.cvFileName}
-                className="text-alabaster underline decoration-alabaster/35 underline-offset-4 hover:text-limeAccent"
+                className="text-alabaster underline decoration-alabaster/35 underline-offset-4 hover:text-emberAccent"
               >
                 download the PDF directly
               </a>

@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Research portfolio in Computer Vision, Multimodal AI, Egocentric Vision, and Human-Centered Understanding.",
     start_url: `${BASE_PATH}/`,
     display: "standalone",
-    background_color: "#101114",
-    theme_color: "#101114",
+    background_color: "#0D0B0B",
+    theme_color: "#0D0B0B",
     icons: [
       {
         src: `${BASE_PATH}/icon.svg`,

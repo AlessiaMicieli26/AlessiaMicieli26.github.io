@@ -73,7 +73,7 @@ export function SculptureScene() {
           className="pointer-events-none absolute inset-0 z-[1]"
           style={{
             background:
-              "radial-gradient(ellipse 68% 62% at 54% 48%, rgba(197, 241, 120, 0.055) 0%, rgba(12, 16, 21, 0) 68%)",
+              "radial-gradient(ellipse 68% 62% at 54% 48%, rgba(221, 122, 74, 0.075) 0%, rgba(13, 11, 11, 0) 68%)",
           }}
         />
 
@@ -99,7 +99,7 @@ export function SculptureScene() {
               canvas.addEventListener("webglcontextrestored", onRestored);
             }}
           >
-            <color attach="background" args={["#0c1015"]} />
+            <color attach="background" args={["#0d0b0b"]} />
             {/* Architectural Gallery Studio HDRI generated procedurally via Lightformers */}
             <Environment resolution={256} frames={1}>
               {/* Overhead architectural light slit */}

@@ -53,7 +53,7 @@ export default async function ProjectDetailPage({
         {/* Back link */}
         <Link
           href="/projects"
-          className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-slateMuted transition-colors hover:text-limeAccent"
+          className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-slateMuted transition-colors hover:text-emberAccent"
         >
           <ArrowLeft
             size={13}
@@ -65,7 +65,7 @@ export default async function ProjectDetailPage({
         {/* Project Header */}
         <header className="mt-7 border-b border-alabaster/15 pb-8">
           <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-slateMuted">
-            <span className="text-limeAccent">PROJECT {project.index}</span>
+            <span className="text-emberAccent">PROJECT {project.index}</span>
             <span className="text-alabaster/25">/</span>
             <span>{project.domain}</span>
           </div>
@@ -93,7 +93,7 @@ export default async function ProjectDetailPage({
                 <span className="block text-[10px] uppercase tracking-[0.14em] text-slateMuted">
                   Status
                 </span>
-                <span className="mt-0.5 block text-limeAccent">
+                <span className="mt-0.5 block text-emberAccent">
                   {project.status}
                 </span>
               </div>
@@ -103,7 +103,7 @@ export default async function ProjectDetailPage({
               {linkedPubs.length > 0 && (
                 <a
                   href="#citation"
-                  className="inline-flex items-center gap-1.5 border border-limeAccent/50 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-limeAccent transition-colors hover:border-limeAccent hover:bg-limeAccent/10"
+                  className="inline-flex items-center gap-1.5 border border-emberAccent/50 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-emberAccent transition-colors hover:border-emberAccent hover:bg-emberAccent/10"
                 >
                   <span>Cite · BibTeX</span>
                 </a>
@@ -116,7 +116,7 @@ export default async function ProjectDetailPage({
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-alabaster/20 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-alabaster transition-colors hover:border-limeAccent hover:text-limeAccent"
+                    className="inline-flex items-center gap-1.5 border border-alabaster/20 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-alabaster transition-colors hover:border-emberAccent hover:text-emberAccent"
                   >
                     <span>{l.label}</span>
                     <ArrowUpRight size={12} />
@@ -125,7 +125,7 @@ export default async function ProjectDetailPage({
                   <Link
                     key={l.label}
                     href={l.href}
-                    className="inline-flex items-center gap-1.5 border border-alabaster/20 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-alabaster transition-colors hover:border-limeAccent hover:text-limeAccent"
+                    className="inline-flex items-center gap-1.5 border border-alabaster/20 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-alabaster transition-colors hover:border-emberAccent hover:text-emberAccent"
                   >
                     <span>{l.label}</span>
                     <ArrowUpRight size={12} />
@@ -173,7 +173,7 @@ export default async function ProjectDetailPage({
             <h2 className="mono-label text-slateMuted md:col-span-3 md:pt-1">
               02 / Research Problem
             </h2>
-            <div className="border-l border-limeAccent/55 pl-5 md:col-span-9">
+            <div className="border-l border-emberAccent/55 pl-5 md:col-span-9">
               <p className="text-[15px] leading-[1.8] text-alabaster/90">
                 {project.researchProblem}
               </p>
@@ -188,7 +188,7 @@ export default async function ProjectDetailPage({
             <ol className="space-y-4 md:col-span-9">
               {project.methodology.map((item, i) => (
                 <li key={i} className="flex items-start gap-3.5 text-[15px] leading-relaxed text-alabaster/85">
-                  <span className="mt-0.5 font-mono text-xs text-limeAccent">
+                  <span className="mt-0.5 font-mono text-xs text-emberAccent">
                     0{i + 1}
                   </span>
                   <span>{item}</span>
@@ -216,7 +216,7 @@ export default async function ProjectDetailPage({
                   key={i}
                   className="flex items-start gap-3 text-[15px] leading-relaxed text-alabaster/85"
                 >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-limeAccent" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-emberAccent" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -257,7 +257,7 @@ export default async function ProjectDetailPage({
               className="scroll-mt-28 grid grid-cols-1 gap-4 border-t border-alabaster/10 pt-10 md:grid-cols-12"
             >
               <div className="md:col-span-3 md:pt-1">
-                <h2 className="mono-label text-limeAccent">
+                <h2 className="mono-label text-emberAccent">
                   08 / Citation
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-slateMuted">
@@ -297,16 +297,16 @@ export default async function ProjectDetailPage({
                         className="group flex items-start justify-between gap-4 py-3.5"
                       >
                         <div>
-                          <span className="font-mono text-[10px] text-limeAccent">
+                          <span className="font-mono text-[10px] text-emberAccent">
                             {pub.venueShort} · {pub.year}
                           </span>
-                          <p className="mt-1 text-sm text-alabaster transition-colors group-hover:text-limeAccent">
+                          <p className="mt-1 text-sm text-alabaster transition-colors group-hover:text-emberAccent">
                             {pub.title}
                           </p>
                         </div>
                         <ArrowUpRight
                           size={14}
-                          className="mt-1 shrink-0 text-slateMuted group-hover:text-limeAccent"
+                          className="mt-1 shrink-0 text-slateMuted group-hover:text-emberAccent"
                         />
                       </Link>
                     ))}
@@ -323,7 +323,7 @@ export default async function ProjectDetailPage({
                     <Link
                       key={topic.id}
                       href={`/research#${topic.id}`}
-                      className="inline-flex items-center gap-1.5 border border-alabaster/15 px-3 py-1.5 font-mono text-[11px] text-alabaster/80 transition-colors hover:border-limeAccent hover:text-limeAccent"
+                      className="inline-flex items-center gap-1.5 border border-alabaster/15 px-3 py-1.5 font-mono text-[11px] text-alabaster/80 transition-colors hover:border-emberAccent hover:text-emberAccent"
                     >
                       <span>{topic.title}</span>
                       <ArrowUpRight size={11} />
@@ -353,7 +353,7 @@ export default async function ProjectDetailPage({
 
             <Link
               href={`/projects/${nextProject.slug}`}
-              className="group inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-alabaster transition-colors hover:text-limeAccent"
+              className="group inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-alabaster transition-colors hover:text-emberAccent"
             >
               <span>
                 {nextProject.index} / {nextProject.shortTitle}

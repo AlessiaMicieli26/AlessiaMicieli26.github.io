@@ -18,19 +18,19 @@ const KIND_STYLES: Record<
 > = {
   topic: {
     label: "Research Topic",
-    stroke: "#E9E7DF",
-    fill: "#101114",
+    stroke: "#F5EDE6",
+    fill: "#0D0B0B",
     radius: 16,
   },
   project: {
     label: "Project",
-    stroke: "#B9E66A",
+    stroke: "#DD7A4A",
     fill: "#151914",
     radius: 13,
   },
   publication: {
     label: "Publication",
-    stroke: "#858991",
+    stroke: "#B4A69E",
     fill: "#14161B",
     radius: 10,
   },
@@ -108,7 +108,7 @@ export function InterestsNetwork() {
               >
                 {item.label}
                 {active && (
-                  <span className="absolute inset-x-0 bottom-0 h-px bg-limeAccent" />
+                  <span className="absolute inset-x-0 bottom-0 h-px bg-emberAccent" />
                 )}
               </button>
             );
@@ -122,7 +122,7 @@ export function InterestsNetwork() {
             Topic
           </span>
           <span className="inline-flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rotate-45 border border-limeAccent" />
+            <span className="h-2.5 w-2.5 rotate-45 border border-emberAccent" />
             Project
           </span>
           <span className="inline-flex items-center gap-2">
@@ -143,7 +143,7 @@ export function InterestsNetwork() {
             aria-label="Interactive graph connecting Alessia Micieli's research topics, projects, and publications"
           >
             {/* Subtle architectural coordinate hairlines */}
-            <g stroke="rgba(233,231,223,0.045)" strokeWidth="1" fill="none">
+            <g stroke="rgba(245,237,230,0.045)" strokeWidth="1" fill="none">
               <circle cx="485" cy="310" r="140" strokeDasharray="3 6" />
               <circle cx="485" cy="310" r="270" strokeDasharray="3 6" />
               <line x1="485" y1="20" x2="485" y2="600" />
@@ -175,8 +175,8 @@ export function InterestsNetwork() {
                     y2={tgt.y}
                     stroke={
                       isIncident
-                        ? "#B9E66A"
-                        : "rgba(233, 231, 223, 0.2)"
+                        ? "#DD7A4A"
+                        : "rgba(245, 237, 230, 0.2)"
                     }
                     strokeWidth={isIncident ? 1.5 : 0.85}
                     strokeOpacity={
@@ -191,14 +191,14 @@ export function InterestsNetwork() {
                         y={midY - 10}
                         width="148"
                         height="18"
-                        fill="#101114"
+                        fill="#0D0B0B"
                         fillOpacity="0.92"
                       />
                       <text
                         x={midX}
                         y={midY + 2.5}
                         textAnchor="middle"
-                        fill="#B9E66A"
+                        fill="#DD7A4A"
                         fontSize="10"
                         fontFamily="var(--font-ibm-plex-mono)"
                       >
@@ -245,7 +245,7 @@ export function InterestsNetwork() {
                     <circle
                       r={style.radius + 9}
                       fill="none"
-                      stroke="#B9E66A"
+                      stroke="#DD7A4A"
                       strokeWidth="1"
                       strokeDasharray="3 3"
                     />
@@ -256,7 +256,7 @@ export function InterestsNetwork() {
                     <circle
                       r={style.radius}
                       fill={style.fill}
-                      stroke={isActive ? "#B9E66A" : style.stroke}
+                      stroke={isActive ? "#DD7A4A" : style.stroke}
                       strokeWidth={isActive ? 2 : 1.3}
                     />
                   )}
@@ -279,7 +279,7 @@ export function InterestsNetwork() {
                       width={style.radius * 1.7}
                       height={style.radius * 1.7}
                       fill={style.fill}
-                      stroke={isActive ? "#B9E66A" : style.stroke}
+                      stroke={isActive ? "#DD7A4A" : style.stroke}
                       strokeWidth={isActive ? 1.8 : 1.2}
                     />
                   )}
@@ -289,8 +289,8 @@ export function InterestsNetwork() {
                     r="2.5"
                     fill={
                       isActive || node.kind === "project"
-                        ? "#B9E66A"
-                        : "#E9E7DF"
+                        ? "#DD7A4A"
+                        : "#F5EDE6"
                     }
                   />
 
@@ -298,7 +298,7 @@ export function InterestsNetwork() {
                   <text
                     y={style.radius + 18}
                     textAnchor="middle"
-                    fill={isActive ? "#E9E7DF" : "#D4D5DA"}
+                    fill={isActive ? "#F5EDE6" : "#D4D5DA"}
                     fontSize={node.kind === "topic" ? "11.5" : "10.5"}
                     fontWeight={isActive ? "500" : "400"}
                     fontFamily="var(--font-ibm-plex-mono)"
@@ -316,7 +316,7 @@ export function InterestsNetwork() {
         <aside className="flex flex-col justify-between border border-alabaster/12 bg-obsidian/85 p-6 backdrop-blur-[2px] xl:col-span-4">
           <div>
             <div className="flex items-center justify-between border-b border-alabaster/10 pb-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-limeAccent">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-emberAccent">
                 {activeNode.meta}
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-slateMuted">
@@ -346,7 +346,7 @@ export function InterestsNetwork() {
                       className="group flex w-full items-start justify-between gap-2 text-left"
                     >
                       <div>
-                        <span className="block text-sm text-alabaster transition-colors group-hover:text-limeAccent">
+                        <span className="block text-sm text-alabaster transition-colors group-hover:text-emberAccent">
                           {other.label}
                         </span>
                         <span className="font-mono text-[10px] text-slateMuted">
@@ -366,7 +366,7 @@ export function InterestsNetwork() {
           <div className="mt-8 border-t border-alabaster/12 pt-5">
             <Link
               href={activeNode.href}
-              className="group inline-flex w-full items-center justify-between border border-alabaster/20 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-limeAccent hover:text-limeAccent"
+              className="group inline-flex w-full items-center justify-between border border-alabaster/20 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-emberAccent hover:text-emberAccent"
             >
               <span>Inspect {activeNode.label}</span>
               <ArrowUpRight

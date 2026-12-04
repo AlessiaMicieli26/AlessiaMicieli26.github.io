@@ -37,7 +37,7 @@ export default function ResearchPage() {
             onClick={() => {
               setExpandedId(dir.id);
             }}
-            className="font-mono text-[11px] uppercase tracking-[0.12em] text-slateMuted transition-colors hover:text-limeAccent"
+            className="font-mono text-[11px] uppercase tracking-[0.12em] text-slateMuted transition-colors hover:text-emberAccent"
           >
             <span className="mr-1.5 text-alabaster/35">{dir.index}</span>
             {dir.title}
@@ -69,11 +69,11 @@ export default function ResearchPage() {
                 aria-expanded={isOpen}
               >
                 <div className="grid flex-1 grid-cols-1 gap-3 md:grid-cols-12">
-                  <span className="font-mono text-xs tracking-[0.14em] text-limeAccent md:col-span-2 md:pt-1">
+                  <span className="font-mono text-xs tracking-[0.14em] text-emberAccent md:col-span-2 md:pt-1">
                     DIR {dir.index}
                   </span>
                   <div className="md:col-span-10">
-                    <h2 className="font-display text-2xl font-normal tracking-tight text-alabaster transition-colors group-hover:text-limeAccent md:text-[1.65rem]">
+                    <h2 className="font-display text-2xl font-normal tracking-tight text-alabaster transition-colors group-hover:text-emberAccent md:text-[1.65rem]">
                       {dir.title}
                     </h2>
                     <p className="mt-1 font-mono text-xs text-slateMuted">
@@ -82,7 +82,7 @@ export default function ResearchPage() {
                   </div>
                 </div>
 
-                <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center border border-alabaster/15 text-slateMuted transition-colors group-hover:border-limeAccent/60 group-hover:text-limeAccent">
+                <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center border border-alabaster/15 text-slateMuted transition-colors group-hover:border-emberAccent/60 group-hover:text-emberAccent">
                   {isOpen ? <Minus size={13} /> : <Plus size={13} />}
                 </span>
               </button>
@@ -90,7 +90,7 @@ export default function ResearchPage() {
               {/* Core Scientific Question (always visible for instant academic legibility) */}
               <div className="mt-5 grid grid-cols-1 md:grid-cols-12">
                 <div className="md:col-span-10 md:col-start-3">
-                  <blockquote className="border-l border-limeAccent/60 pl-4 font-display text-[15px] leading-relaxed text-alabaster/90">
+                  <blockquote className="border-l border-emberAccent/60 pl-4 font-display text-[15px] leading-relaxed text-alabaster/90">
                     <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
                       Core Scientific Question
                     </span>
@@ -114,7 +114,7 @@ export default function ResearchPage() {
                               key={i}
                               className="flex items-start gap-3 text-sm leading-relaxed text-alabaster/80"
                             >
-                              <span className="mt-2 h-1 w-1 shrink-0 bg-limeAccent" />
+                              <span className="mt-2 h-1 w-1 shrink-0 bg-emberAccent" />
                               <span>{step}</span>
                             </li>
                           ))}
@@ -146,7 +146,7 @@ export default function ResearchPage() {
                                   <Link
                                     key={proj.slug}
                                     href={`/projects/${proj.slug}`}
-                                    className="inline-flex items-center gap-1 font-mono text-xs text-alabaster transition-colors hover:text-limeAccent"
+                                    className="inline-flex items-center gap-1 font-mono text-xs text-alabaster transition-colors hover:text-emberAccent"
                                   >
                                     <span>{proj.title}</span>
                                     <ArrowUpRight size={12} />
@@ -166,7 +166,7 @@ export default function ResearchPage() {
                                   <Link
                                     key={pub.id}
                                     href={`/publications#${pub.id}`}
-                                    className="inline-flex items-center gap-1 font-mono text-xs text-alabaster transition-colors hover:text-limeAccent"
+                                    className="inline-flex items-center gap-1 font-mono text-xs text-alabaster transition-colors hover:text-emberAccent"
                                   >
                                     <span>{pub.venueShort}</span>
                                     <ArrowUpRight size={12} />
@@ -193,7 +193,7 @@ export default function ResearchPage() {
         </p>
         <Link
           href="/interests"
-          className="inline-flex items-center gap-2 border border-alabaster/20 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-limeAccent hover:text-limeAccent"
+          className="inline-flex items-center gap-2 border border-alabaster/20 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-emberAccent hover:text-emberAccent"
         >
           Open Interactive Interest Map
           <ArrowUpRight size={13} />

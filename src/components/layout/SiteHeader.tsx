@@ -33,10 +33,10 @@ export function SiteHeader() {
               setPreviewSection(null);
               setMobileMenuOpen(false);
             }}
-            className="group flex items-center gap-3 focus-visible:outline-limeAccent"
+            className="group flex items-center gap-3 focus-visible:outline-emberAccent"
             aria-label="Alessia Micieli — Return to homepage sculpture"
           >
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-limeAccent shadow-[0_0_16px_rgba(197,241,120,0.5)]" />
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-emberAccent shadow-[0_0_16px_rgba(221,122,74,0.4)]" />
             <span className="font-display text-sm font-semibold tracking-[0.12em] text-alabaster md:text-base">
               ALESSIA MICIELI
             </span>
@@ -45,7 +45,7 @@ export function SiteHeader() {
           {currentMeta && (
             <span className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-slateMuted sm:inline-flex">
               <span className="text-alabaster/25">/</span>
-              <span className="text-limeAccent">{currentMeta.index}</span>
+              <span className="text-emberAccent">{currentMeta.index}</span>
               <span className="text-alabaster/80">{currentMeta.label}</span>
             </span>
           )}
@@ -60,7 +60,7 @@ export function SiteHeader() {
             <Link
               href="/"
               onClick={() => setPreviewSection(null)}
-              className="group inline-flex items-center gap-1.5 border border-limeAccent/45 bg-limeAccent/[0.06] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-limeAccent transition-colors duration-200 hover:border-limeAccent hover:bg-limeAccent/15"
+              className="group inline-flex items-center gap-1.5 border border-emberAccent/45 bg-emberAccent/[0.06] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-emberAccent transition-colors duration-200 hover:border-emberAccent hover:bg-emberAccent/15"
             >
               <ArrowLeft
                 size={11}
@@ -89,14 +89,14 @@ export function SiteHeader() {
                 }`}
                 aria-current={active ? "page" : undefined}
               >
-                <span className="mr-1.5 text-[10px] text-alabaster/35 transition-colors group-hover:text-limeAccent/80">
+                <span className="mr-1.5 text-[10px] text-alabaster/35 transition-colors group-hover:text-emberAccent/80">
                   {item.index}
                 </span>
                 {item.label}
                 <span
                   className={`absolute inset-x-0 -bottom-0.5 h-px transition-all duration-300 ${
                     active
-                      ? "bg-limeAccent opacity-100"
+                      ? "bg-emberAccent opacity-100"
                       : "bg-alabaster/40 opacity-0 group-hover:opacity-60"
                   }`}
                 />
@@ -126,7 +126,7 @@ export function SiteHeader() {
                 setPreviewSection(null);
                 setMobileMenuOpen(false);
               }}
-              className="inline-flex items-center gap-1 border border-limeAccent/45 bg-limeAccent/[0.06] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-limeAccent"
+              className="inline-flex items-center gap-1 border border-emberAccent/45 bg-emberAccent/[0.06] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-emberAccent"
             >
               <ArrowLeft size={11} />
               <span>Home</span>
@@ -162,7 +162,7 @@ export function SiteHeader() {
               href="/"
               onClick={() => setMobileMenuOpen(false)}
               className={`flex items-center justify-between border-b border-alabaster/10 py-3.5 font-mono text-xs uppercase tracking-[0.16em] ${
-                isHome ? "text-limeAccent" : "text-alabaster/80"
+                isHome ? "text-emberAccent" : "text-alabaster/80"
               }`}
             >
               <span>00 / Home — Origin Sculpture</span>
@@ -176,7 +176,7 @@ export function SiteHeader() {
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center justify-between border-b border-alabaster/10 py-3.5 ${
-                    active ? "text-limeAccent" : "text-alabaster"
+                    active ? "text-emberAccent" : "text-alabaster"
                   }`}
                 >
                   <span className="font-display text-lg tracking-tight">

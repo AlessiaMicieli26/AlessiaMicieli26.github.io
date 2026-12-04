@@ -6,12 +6,12 @@
   --font-space-grotesk: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-inter: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-ibm-plex-mono: "IBM Plex Mono", "Cascadia Mono", ui-monospace, monospace;
-  --bg-obsidian: #0c1015;
-  --text-alabaster: #f2f3ed;
-  --text-muted: #a0a9ae;
-  --accent-lime: #c5f178;
-  --hairline: rgba(233, 231, 223, 0.12);
-  --hairline-subtle: rgba(233, 231, 223, 0.06);
+  --bg-obsidian: #0d0b0b;
+  --text-alabaster: #f5ede6;
+  --text-muted: #b4a69e;
+  --accent-ember: #dd7a4a;
+  --hairline: rgba(245, 237, 230, 0.12);
+  --hairline-subtle: rgba(245, 237, 230, 0.06);
 }
 
 html {
@@ -22,7 +22,7 @@ html {
 }
 
 body {
-  background: radial-gradient(circle at 78% 12%, rgba(77, 104, 110, 0.13), transparent 36%), var(--bg-obsidian);
+  background: radial-gradient(circle at 78% 12%, rgba(130, 69, 43, 0.14), transparent 36%), var(--bg-obsidian);
   color: var(--text-alabaster);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -37,14 +37,14 @@ body::after {
   z-index: 15;
   pointer-events: none;
   opacity: 0.18;
-  background-image: linear-gradient(rgba(242, 243, 237, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(242, 243, 237, 0.035) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(245, 237, 230, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 237, 230, 0.035) 1px, transparent 1px);
   background-size: 88px 88px;
   mask-image: linear-gradient(to bottom, black, transparent 80%);
 }
 
 ::selection {
-  background-color: rgba(185, 230, 106, 0.24);
-  color: #e9e7df;
+  background-color: rgba(221, 122, 74, 0.3);
+  color: var(--text-alabaster);
 }
 
 /* Restrained architectural scrollbars */
@@ -54,38 +54,38 @@ body::after {
 }
 
 ::-webkit-scrollbar-track {
-  background: #101114;
+  background: #0D0B0B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(233, 231, 223, 0.18);
+  background: rgba(245, 237, 230, 0.18);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(233, 231, 223, 0.34);
+  background: rgba(245, 237, 230, 0.34);
 }
 
 /* Crisp focus outlines for keyboard accessibility */
 :focus-visible {
-  outline: 1px solid #b9e66a;
+  outline: 1px solid #dd7a4a;
   outline-offset: 3px;
 }
 
 @layer utilities {
   .hairline-t {
-    border-top: 1px solid rgba(233, 231, 223, 0.12);
+    border-top: 1px solid var(--hairline);
   }
   .hairline-b {
-    border-bottom: 1px solid rgba(233, 231, 223, 0.12);
+    border-bottom: 1px solid var(--hairline);
   }
   .hairline-l {
-    border-left: 1px solid rgba(233, 231, 223, 0.12);
+    border-left: 1px solid var(--hairline);
   }
   .hairline-r {
-    border-right: 1px solid rgba(233, 231, 223, 0.12);
+    border-right: 1px solid var(--hairline);
   }
   .hairline-all {
-    border: 1px solid rgba(233, 231, 223, 0.12);
+    border: 1px solid var(--hairline);
   }
   .mono-label {
     font-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
@@ -95,7 +95,7 @@ body::after {
     text-transform: uppercase;
   }
   .glass-panel {
-    background: rgba(12, 16, 21, 0.72);
+    background: rgba(13, 11, 11, 0.78);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
   }

@@ -25,7 +25,7 @@ export default function ProjectsPage() {
               {/* Left Index & Status */}
               <div className="md:col-span-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs text-limeAccent">
+                  <span className="font-mono text-xs text-emberAccent">
                     {project.index}
                   </span>
                   <span className="h-px w-4 bg-alabaster/25" />
@@ -45,10 +45,10 @@ export default function ProjectsPage() {
                     <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
                       {project.domain}
                     </p>
-                    <h2 className="mt-1.5 font-display text-2xl font-normal tracking-tight text-alabaster transition-colors group-hover:text-limeAccent md:text-[2rem]">
+                    <h2 className="mt-1.5 font-display text-2xl font-normal tracking-tight text-alabaster transition-colors group-hover:text-emberAccent md:text-[2rem]">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="focus-visible:outline-limeAccent"
+                        className="focus-visible:outline-emberAccent"
                       >
                         {project.title}
                       </Link>
@@ -57,7 +57,7 @@ export default function ProjectsPage() {
 
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="inline-flex items-center gap-2 border border-alabaster/20 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors group-hover:border-limeAccent group-hover:text-limeAccent"
+                    className="inline-flex items-center gap-2 border border-alabaster/20 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors group-hover:border-emberAccent group-hover:text-emberAccent"
                   >
                     <span>Inspect</span>
                     <ArrowUpRight

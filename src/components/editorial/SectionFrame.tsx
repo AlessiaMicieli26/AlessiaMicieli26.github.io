@@ -44,7 +44,7 @@ export function SectionFrame({
         {/* Editorial Section Header */}
         <header className="relative border-b border-alabaster/20 pb-10 md:pb-14">
           <div className="mb-7 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-slateMuted">
-            <span className="rounded-full border border-limeAccent/50 px-3 py-1 text-limeAccent">{index}</span>
+            <span className="rounded-full border border-emberAccent/50 px-3 py-1 text-emberAccent">{index}</span>
             <span>{eyebrow}</span>
           </div>
 
@@ -53,7 +53,7 @@ export function SectionFrame({
           </h1>
 
           {lead && (
-            <p className="mt-7 max-w-[39rem] border-l-2 border-limeAccent/70 pl-5 text-base leading-[1.7] text-alabaster/80 md:text-lg">
+            <p className="mt-7 max-w-[39rem] border-l-2 border-emberAccent/70 pl-5 text-base leading-[1.7] text-alabaster/80 md:text-lg">
               {lead}
             </p>
           )}
@@ -94,7 +94,7 @@ export function SectionFrame({
             {next ? (
               <Link
                 href={next.href}
-                className="group inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-alabaster transition-colors hover:text-limeAccent"
+                className="group inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-alabaster transition-colors hover:text-emberAccent"
               >
                 <span>
                   {next.index} / {next.label}
@@ -107,7 +107,7 @@ export function SectionFrame({
             ) : (
               <Link
                 href="/"
-                className="group inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-alabaster transition-colors hover:text-limeAccent"
+                className="group inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-alabaster transition-colors hover:text-emberAccent"
               >
                 <span>Return to Origin</span>
                 <ArrowRight

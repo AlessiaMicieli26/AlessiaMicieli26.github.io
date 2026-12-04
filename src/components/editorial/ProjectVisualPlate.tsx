@@ -7,7 +7,7 @@ export function ProjectVisualPlate({ plate }: { plate: VisualPlateData }) {
   return (
     <figure className="border border-alabaster/15 bg-surface/80 p-5 md:p-7">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-alabaster/10 pb-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-limeAccent">
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-emberAccent">
           {plate.code}
         </span>
         <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
@@ -42,7 +42,7 @@ function SignItSkeletonDiagram() {
       <text
         x="20"
         y="24"
-        fill="#858991"
+        fill="#B4A69E"
         fontSize="9"
         fontFamily="var(--font-ibm-plex-mono)"
       >
@@ -53,15 +53,15 @@ function SignItSkeletonDiagram() {
           <rect
             width="135"
             height="112"
-            fill="#101114"
+            fill="#0D0B0B"
             stroke={
-              i === 2 ? "rgba(233,231,223,0.4)" : "rgba(233,231,223,0.16)"
+              i === 2 ? "rgba(245,237,230,0.4)" : "rgba(245,237,230,0.16)"
             }
           />
           <text
             x="8"
             y="16"
-            fill="#858991"
+            fill="#B4A69E"
             fontSize="8"
             fontFamily="var(--font-ibm-plex-mono)"
           >
@@ -73,7 +73,7 @@ function SignItSkeletonDiagram() {
       <text
         x="245"
         y="24"
-        fill="#B9E66A"
+        fill="#DD7A4A"
         fontSize="9"
         fontFamily="var(--font-ibm-plex-mono)"
       >
@@ -84,17 +84,17 @@ function SignItSkeletonDiagram() {
         y="36"
         width="205"
         height="152"
-        fill="#101114"
-        stroke="rgba(185,230,106,0.35)"
+        fill="#0D0B0B"
+        stroke="rgba(221,122,74,0.35)"
       />
-      <g stroke="rgba(233,231,223,0.45)" strokeWidth="1.2" fill="none">
+      <g stroke="rgba(245,237,230,0.45)" strokeWidth="1.2" fill="none">
         <ellipse cx="348" cy="76" rx="16" ry="20" strokeDasharray="2 2" />
         <line x1="348" y1="96" x2="348" y2="108" />
         <line x1="306" y1="112" x2="390" y2="112" />
         <line x1="306" y1="112" x2="314" y2="176" />
         <line x1="390" y1="112" x2="382" y2="176" />
-        <polyline points="306,112 284,142 308,130" stroke="#B9E66A" />
-        <polyline points="390,112 412,138 386,118" stroke="#B9E66A" />
+        <polyline points="306,112 284,142 308,130" stroke="#DD7A4A" />
+        <polyline points="390,112 412,138 386,118" stroke="#DD7A4A" />
       </g>
       {[
         [342, 72],
@@ -116,7 +116,7 @@ function SignItSkeletonDiagram() {
           cx={cx}
           cy={cy}
           r={idx >= 7 ? 2.6 : 2.1}
-          fill={idx >= 7 ? "#B9E66A" : "#E9E7DF"}
+          fill={idx >= 7 ? "#DD7A4A" : "#F5EDE6"}
         />
       ))}
 
@@ -125,22 +125,22 @@ function SignItSkeletonDiagram() {
         y1="112"
         x2="495"
         y2="112"
-        stroke="rgba(233,231,223,0.35)"
+        stroke="rgba(245,237,230,0.35)"
       />
-      <polygon points="495,108 503,112 495,116" fill="#B9E66A" />
+      <polygon points="495,108 503,112 495,116" fill="#DD7A4A" />
 
       <rect
         x="508"
         y="46"
         width="192"
         height="132"
-        fill="#101114"
-        stroke="rgba(233,231,223,0.22)"
+        fill="#0D0B0B"
+        stroke="rgba(245,237,230,0.22)"
       />
       <text
         x="522"
         y="68"
-        fill="#E9E7DF"
+        fill="#F5EDE6"
         fontSize="10"
         fontFamily="var(--font-ibm-plex-mono)"
       >
@@ -149,7 +149,7 @@ function SignItSkeletonDiagram() {
       <text
         x="522"
         y="92"
-        fill="#858991"
+        fill="#B4A69E"
         fontSize="9"
         fontFamily="var(--font-inter)"
       >
@@ -158,7 +158,7 @@ function SignItSkeletonDiagram() {
       <text
         x="522"
         y="112"
-        fill="#858991"
+        fill="#B4A69E"
         fontSize="9"
         fontFamily="var(--font-inter)"
       >
@@ -167,7 +167,7 @@ function SignItSkeletonDiagram() {
       <text
         x="522"
         y="132"
-        fill="#B9E66A"
+        fill="#DD7A4A"
         fontSize="9"
         fontFamily="var(--font-inter)"
       >
@@ -178,12 +178,12 @@ function SignItSkeletonDiagram() {
         y1="146"
         x2="684"
         y2="146"
-        stroke="rgba(233,231,223,0.12)"
+        stroke="rgba(245,237,230,0.12)"
       />
       <text
         x="522"
         y="164"
-        fill="#E9E7DF"
+        fill="#F5EDE6"
         fontSize="9.5"
         fontFamily="var(--font-ibm-plex-mono)"
       >
@@ -240,14 +240,14 @@ function EchoLensDiagram() {
                 y="42"
                 width={box.w}
                 height="96"
-                fill={active ? "rgba(185,230,106,0.08)" : "#101114"}
-                stroke={active ? "#B9E66A" : "rgba(233,231,223,0.2)"}
+                fill={active ? "rgba(221,122,74,0.08)" : "#0D0B0B"}
+                stroke={active ? "#DD7A4A" : "rgba(245,237,230,0.2)"}
                 strokeWidth={active ? 1.5 : 1}
               />
               <text
                 x={box.x + 12}
                 y="76"
-                fill={active ? "#B9E66A" : "#E9E7DF"}
+                fill={active ? "#DD7A4A" : "#F5EDE6"}
                 fontSize="9.5"
                 fontFamily="var(--font-ibm-plex-mono)"
               >
@@ -256,7 +256,7 @@ function EchoLensDiagram() {
               <text
                 x={box.x + 12}
                 y="102"
-                fill="#858991"
+                fill="#B4A69E"
                 fontSize="9.5"
                 fontFamily="var(--font-inter)"
               >
@@ -269,11 +269,11 @@ function EchoLensDiagram() {
                     y1="90"
                     x2={box.x + box.w + 16}
                     y2="90"
-                    stroke="rgba(233,231,223,0.35)"
+                    stroke="rgba(245,237,230,0.35)"
                   />
                   <polygon
                     points={`${box.x + box.w + 15},86 ${box.x + box.w + 21},90 ${box.x + box.w + 15},94`}
-                    fill="#B9E66A"
+                    fill="#DD7A4A"
                   />
                 </>
               )}
@@ -285,15 +285,15 @@ function EchoLensDiagram() {
         <path
           d="M 626 138 L 626 172 L 96 172 L 96 142"
           fill="none"
-          stroke="rgba(185,230,106,0.45)"
+          stroke="rgba(221,122,74,0.45)"
           strokeDasharray="4 4"
         />
-        <polygon points="92,145 96,138 100,145" fill="#B9E66A" />
+        <polygon points="92,145 96,138 100,145" fill="#DD7A4A" />
         <text
           x="360"
           y="165"
           textAnchor="middle"
-          fill="#858991"
+          fill="#B4A69E"
           fontSize="8.5"
           fontFamily="var(--font-ibm-plex-mono)"
         >
@@ -302,7 +302,7 @@ function EchoLensDiagram() {
       </svg>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-alabaster/10 pt-3 font-mono text-[11px]">
-        <span className="text-limeAccent">{stages[stage].title}</span>
+        <span className="text-emberAccent">{stages[stage].title}</span>
         <span className="text-alabaster/80">{stages[stage].detail}</span>
       </div>
     </div>
@@ -339,13 +339,13 @@ function PhoenixDiagram() {
               y="26"
               width="120"
               height="68"
-              fill="#101114"
-              stroke={i === 3 ? "#B9E66A" : "rgba(233,231,223,0.2)"}
+              fill="#0D0B0B"
+              stroke={i === 3 ? "#DD7A4A" : "rgba(245,237,230,0.2)"}
             />
             <text
               x={step.x + 10}
               y="52"
-              fill={i === 3 ? "#B9E66A" : "#E9E7DF"}
+              fill={i === 3 ? "#DD7A4A" : "#F5EDE6"}
               fontSize="9"
               fontFamily="var(--font-ibm-plex-mono)"
             >
@@ -354,7 +354,7 @@ function PhoenixDiagram() {
             <text
               x={step.x + 10}
               y="74"
-              fill="#858991"
+              fill="#B4A69E"
               fontSize="9"
               fontFamily="var(--font-inter)"
             >
@@ -366,7 +366,7 @@ function PhoenixDiagram() {
                 y1="60"
                 x2={step.x + 136}
                 y2="60"
-                stroke="rgba(233,231,223,0.35)"
+                stroke="rgba(245,237,230,0.35)"
               />
             )}
           </g>
@@ -387,13 +387,13 @@ function PhoenixDiagram() {
                 y="124"
                 width="156"
                 height="54"
-                fill={active ? "rgba(185,230,106,0.08)" : "#101114"}
-                stroke={active ? "#B9E66A" : "rgba(233,231,223,0.14)"}
+                fill={active ? "rgba(221,122,74,0.08)" : "#0D0B0B"}
+                stroke={active ? "#DD7A4A" : "rgba(245,237,230,0.14)"}
               />
               <text
                 x={x + 10}
                 y="144"
-                fill={active ? "#B9E66A" : "#E9E7DF"}
+                fill={active ? "#DD7A4A" : "#F5EDE6"}
                 fontSize="9.5"
                 fontFamily="var(--font-ibm-plex-mono)"
               >
@@ -402,7 +402,7 @@ function PhoenixDiagram() {
               <text
                 x={x + 10}
                 y="164"
-                fill="#858991"
+                fill="#B4A69E"
                 fontSize="9"
                 fontFamily="var(--font-ibm-plex-mono)"
               >
@@ -441,13 +441,13 @@ function EventHorizonDiagram() {
             y={m.y}
             width="154"
             height="84"
-            fill="#101114"
-            stroke={idx === 2 ? "#B9E66A" : "rgba(233,231,223,0.2)"}
+            fill="#0D0B0B"
+            stroke={idx === 2 ? "#DD7A4A" : "rgba(245,237,230,0.2)"}
           />
           <text
             x={m.x + 12}
             y={m.y + 32}
-            fill={idx === 2 ? "#B9E66A" : "#E9E7DF"}
+            fill={idx === 2 ? "#DD7A4A" : "#F5EDE6"}
             fontSize="9.5"
             fontFamily="var(--font-ibm-plex-mono)"
           >
@@ -456,7 +456,7 @@ function EventHorizonDiagram() {
           <text
             x={m.x + 12}
             y={m.y + 56}
-            fill="#858991"
+            fill="#B4A69E"
             fontSize="9"
             fontFamily="var(--font-inter)"
           >
@@ -468,7 +468,7 @@ function EventHorizonDiagram() {
               y1={m.y + 42}
               x2={m.x + 180}
               y2={m.y + 42}
-              stroke="rgba(233,231,223,0.32)"
+              stroke="rgba(245,237,230,0.32)"
             />
           )}
         </g>
@@ -476,7 +476,7 @@ function EventHorizonDiagram() {
       <text
         x="24"
         y="156"
-        fill="#858991"
+        fill="#B4A69E"
         fontSize="9"
         fontFamily="var(--font-ibm-plex-mono)"
       >
@@ -510,13 +510,13 @@ function SpokeLizardDiagram() {
             y="42"
             width="102"
             height="68"
-            fill="#101114"
-            stroke={i === 2 || i === 3 ? "#B9E66A" : "rgba(233,231,223,0.2)"}
+            fill="#0D0B0B"
+            stroke={i === 2 || i === 3 ? "#DD7A4A" : "rgba(245,237,230,0.2)"}
           />
           <text
             x={n.x + 10}
             y="68"
-            fill={i === 2 || i === 3 ? "#B9E66A" : "#E9E7DF"}
+            fill={i === 2 || i === 3 ? "#DD7A4A" : "#F5EDE6"}
             fontSize="8.5"
             fontFamily="var(--font-ibm-plex-mono)"
           >
@@ -525,7 +525,7 @@ function SpokeLizardDiagram() {
           <text
             x={n.x + 10}
             y="88"
-            fill="#858991"
+            fill="#B4A69E"
             fontSize="8.5"
             fontFamily="var(--font-inter)"
           >
@@ -537,7 +537,7 @@ function SpokeLizardDiagram() {
               y1="76"
               x2={n.x + 116}
               y2="76"
-              stroke="rgba(233,231,223,0.35)"
+              stroke="rgba(245,237,230,0.35)"
             />
           )}
         </g>
@@ -545,7 +545,7 @@ function SpokeLizardDiagram() {
       <text
         x="16"
         y="142"
-        fill="#858991"
+        fill="#B4A69E"
         fontSize="9"
         fontFamily="var(--font-ibm-plex-mono)"
       >
@@ -568,13 +568,13 @@ function YouTubeApiDiagram() {
         y="36"
         width="195"
         height="88"
-        fill="#101114"
-        stroke="rgba(233,231,223,0.2)"
+        fill="#0D0B0B"
+        stroke="rgba(245,237,230,0.2)"
       />
       <text
         x="34"
         y="62"
-        fill="#E9E7DF"
+        fill="#F5EDE6"
         fontSize="9.5"
         fontFamily="var(--font-ibm-plex-mono)"
       >
@@ -583,7 +583,7 @@ function YouTubeApiDiagram() {
       <text
         x="34"
         y="84"
-        fill="#858991"
+        fill="#B4A69E"
         fontSize="9"
         fontFamily="var(--font-inter)"
       >
@@ -592,7 +592,7 @@ function YouTubeApiDiagram() {
       <text
         x="34"
         y="102"
-        fill="#858991"
+        fill="#B4A69E"
         fontSize="9"
         fontFamily="var(--font-inter)"
       >
@@ -604,7 +604,7 @@ function YouTubeApiDiagram() {
         y1="80"
         x2="262"
         y2="80"
-        stroke="rgba(233,231,223,0.35)"
+        stroke="rgba(245,237,230,0.35)"
       />
 
       <rect
@@ -612,13 +612,13 @@ function YouTubeApiDiagram() {
         y="36"
         width="195"
         height="88"
-        fill="#101114"
-        stroke="#B9E66A"
+        fill="#0D0B0B"
+        stroke="#DD7A4A"
       />
       <text
         x="276"
         y="62"
-        fill="#B9E66A"
+        fill="#DD7A4A"
         fontSize="9.5"
         fontFamily="var(--font-ibm-plex-mono)"
       >
@@ -627,7 +627,7 @@ function YouTubeApiDiagram() {
       <text
         x="276"
         y="84"
-        fill="#858991"
+        fill="#B4A69E"
         fontSize="9"
         fontFamily="var(--font-inter)"
       >
@@ -636,7 +636,7 @@ function YouTubeApiDiagram() {
       <text
         x="276"
         y="102"
-        fill="#858991"
+        fill="#B4A69E"
         fontSize="9"
         fontFamily="var(--font-inter)"
       >
@@ -648,7 +648,7 @@ function YouTubeApiDiagram() {
         y1="80"
         x2="504"
         y2="80"
-        stroke="rgba(233,231,223,0.35)"
+        stroke="rgba(245,237,230,0.35)"
       />
 
       <rect
@@ -656,13 +656,13 @@ function YouTubeApiDiagram() {
         y="36"
         width="195"
         height="88"
-        fill="#101114"
-        stroke="rgba(233,231,223,0.2)"
+        fill="#0D0B0B"
+        stroke="rgba(245,237,230,0.2)"
       />
       <text
         x="518"
         y="62"
-        fill="#E9E7DF"
+        fill="#F5EDE6"
         fontSize="9.5"
         fontFamily="var(--font-ibm-plex-mono)"
       >
@@ -671,7 +671,7 @@ function YouTubeApiDiagram() {
       <text
         x="518"
         y="84"
-        fill="#858991"
+        fill="#B4A69E"
         fontSize="9"
         fontFamily="var(--font-inter)"
       >
@@ -680,7 +680,7 @@ function YouTubeApiDiagram() {
       <text
         x="518"
         y="102"
-        fill="#858991"
+        fill="#B4A69E"
         fontSize="9"
         fontFamily="var(--font-inter)"
       >

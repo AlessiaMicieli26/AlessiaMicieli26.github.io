@@ -145,12 +145,12 @@ export function InterlockingRings({ onNavigate }: InterlockingRingsProps) {
       secCol: new THREE.Color(),
       ringTargetCol: new THREE.Color(),
       accentCol: new THREE.Color(),
-      hoverLime: new THREE.Color("#B9E66A"),
+      hoverEmber: new THREE.Color("#DD7A4A"),
       keyCol: new THREE.Color(),
       fillCol: new THREE.Color(),
       rimCol: new THREE.Color(),
       connCol: new THREE.Color(),
-      tickBaseCol: new THREE.Color("#E9E7DF"),
+      tickBaseCol: new THREE.Color("#F5EDE6"),
       tickDarkCol: new THREE.Color("#8B919A"),
       upVec: new THREE.Vector3(0, 1, 0),
       vA: new THREE.Vector3(),
@@ -261,8 +261,8 @@ export function InterlockingRings({ onNavigate }: InterlockingRingsProps) {
     );
 
     const connectorMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#B9E66A"),
-      emissive: new THREE.Color("#B9E66A"),
+      color: new THREE.Color("#DD7A4A"),
+      emissive: new THREE.Color("#DD7A4A"),
       emissiveIntensity: 0.75,
       metalness: 0.4,
       roughness: 0.25,
@@ -272,8 +272,8 @@ export function InterlockingRings({ onNavigate }: InterlockingRingsProps) {
     });
 
     const nodeMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#E9E7DF"),
-      emissive: new THREE.Color("#B9E66A"),
+      color: new THREE.Color("#F5EDE6"),
+      emissive: new THREE.Color("#DD7A4A"),
       emissiveIntensity: 0.65,
       metalness: 0.8,
       roughness: 0.2,
@@ -343,6 +343,7 @@ export function InterlockingRings({ onNavigate }: InterlockingRingsProps) {
       kinetic.current.velPitch = 0;
       if (state.activeSection === "home") {
         state.requestAzimuth(null);
+        state.setPreviewSection(null);
       }
       state.setIsDragging(true);
     };
@@ -410,10 +411,12 @@ export function InterlockingRings({ onNavigate }: InterlockingRingsProps) {
     const isMobile = size.width < 768;
     const motionFactor = store.reducedMotion ? 0.12 : 1.0;
 
-    // On Home, live-preview hovered/selected perspective; on inner pages, stay strictly on activeSection
+    // On Home, the current azimuth drives the sculpture's section geometry.
+    // Explicit hover/dial previews temporarily take priority.
     const visualSectionId =
-      isHome && store.previewSection
-        ? store.previewSection
+      isHome
+        ? store.previewSection ??
+          azimuthToNavSection((kinetic.current.yaw * 180) / Math.PI).id
         : store.activeSection;
     const preset = SCULPTURE_PRESETS[visualSectionId];
     const layoutPreset = SCULPTURE_PRESETS[store.activeSection];
@@ -518,15 +521,6 @@ export function InterlockingRings({ onNavigate }: InterlockingRingsProps) {
         if (Math.abs(normDeg - kinetic.current.lastReportedAzimuth) > 0.8) {
           kinetic.current.lastReportedAzimuth = normDeg;
           store.setAzimuthDeg(normDeg);
-          if (
-            kinetic.current.dragging ||
-            Math.abs(kinetic.current.velYaw) > 0.004
-          ) {
-            const aligned = azimuthToNavSection(normDeg);
-            if (store.previewSection !== aligned.id) {
-              store.setPreviewSection(aligned.id);
-            }
-          }
         }
       }
 
@@ -699,13 +693,13 @@ export function InterlockingRings({ onNavigate }: InterlockingRingsProps) {
 
       // Machined inlay groove material
       const inlayMat = materials.inlays[idx];
-      const inlayTargetCol = isHovered ? scratch.hoverLime : scratch.accentCol;
+      const inlayTargetCol = isHovered ? scratch.hoverEmber : scratch.accentCol;
       inlayMat.color.lerp(inlayTargetCol, 1 - Math.exp(-4.0 * delta));
       inlayMat.emissive.lerp(inlayTargetCol, 1 - Math.exp(-4.0 * delta));
 
       let targetEmissive = preset.accentEmissiveIntensity;
       if (isHovered) {
-        targetEmissive = Math.max(targetEmissive, 1.15);
+        targetEmissive = Math.max(targetEmissive, 0.8);
       } else if (visualSectionId === "projects" && (idx === 3 || idx === 1)) {
         targetEmissive = preset.accentEmissiveIntensity * 1.15;
       } else if (isSectionHighlighted) {
@@ -941,6 +935,7 @@ export function InterlockingRings({ onNavigate }: InterlockingRingsProps) {
     e.stopPropagation();
     if (state.hoveredRing === id) {
       state.setHoveredRing(null);
+      state.setPreviewSection(null);
     }
   };
 

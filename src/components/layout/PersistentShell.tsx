@@ -78,7 +78,7 @@ export function PersistentShell({ children }: { children: ReactNode }) {
         >
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
             {isDragging ? (
-              <span className="text-limeAccent">ROTATING SCULPTURE</span>
+              <span className="text-emberAccent">ROTATING SCULPTURE</span>
             ) : (
               <span>CLICK &amp; DRAG TO ROTATE</span>
             )}
@@ -86,7 +86,7 @@ export function PersistentShell({ children }: { children: ReactNode }) {
 
           <div className="flex items-center gap-3 border border-alabaster/12 bg-obsidian/85 px-3.5 py-2 backdrop-blur-[2px]">
             <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-limeAccent/85" />
+              <span className="h-1.5 w-1.5 rounded-full bg-emberAccent/85" />
               <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/85">
                 {preset.geometryName}
               </span>
@@ -98,7 +98,7 @@ export function PersistentShell({ children }: { children: ReactNode }) {
             <span className="h-3 w-px bg-alabaster/15" aria-hidden="true" />
             <Link
               href="/"
-              className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/80 transition-colors hover:text-limeAccent"
+              className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/80 transition-colors hover:text-emberAccent"
             >
               <ArrowUpLeft size={11} />
               Home
