@@ -6,6 +6,7 @@
   --font-space-grotesk: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-inter: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-ibm-plex-mono: "IBM Plex Mono", "Cascadia Mono", ui-monospace, monospace;
+  --font-instrument-serif: "Instrument Serif", Georgia, serif;
   --bg-obsidian: #0d0b0b;
   --text-alabaster: #f5ede6;
   --text-muted: #b4a69e;
@@ -36,7 +37,7 @@ body::after {
   inset: 0;
   z-index: 15;
   pointer-events: none;
-  opacity: 0.18;
+  opacity: 0.32;
   background-image: linear-gradient(rgba(245, 237, 230, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 237, 230, 0.035) 1px, transparent 1px);
   background-size: 88px 88px;
   mask-image: linear-gradient(to bottom, black, transparent 80%);
@@ -98,6 +99,17 @@ body::after {
     background: rgba(13, 11, 11, 0.78);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
+  }
+  .font-editorial {
+    font-family: var(--font-instrument-serif);
+    font-weight: 400;
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(245, 237, 230, 0.16);
+  }
+  .artwork-glow {
+    background: radial-gradient(circle at 64% 38%, rgba(221, 122, 74, 0.32), transparent 49%);
   }
 }
 

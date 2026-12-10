@@ -35,25 +35,27 @@ export function SectionFrame({
   return (
     <div className="pointer-events-none mx-auto w-full max-w-[1440px] px-5 pb-24 pt-28 md:px-10 md:pb-32 md:pt-36">
       <div
-        className={`pointer-events-auto ${
+        className={`pointer-events-auto relative ${
           wide
             ? "w-full lg:w-[77%] xl:w-[75%]"
             : "w-full lg:w-[64%] xl:w-[61%]"
         }`}
       >
         {/* Editorial Section Header */}
-        <header className="relative border-b border-alabaster/20 pb-10 md:pb-14">
-          <div className="mb-7 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-slateMuted">
-            <span className="rounded-full border border-emberAccent/50 px-3 py-1 text-emberAccent">{index}</span>
+        <header className="relative overflow-hidden border-b border-alabaster/20 pb-10 md:pb-14">
+          <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-10 select-none font-editorial text-[clamp(10rem,21vw,19rem)] italic leading-none text-emberAccent/[0.08]">{index}</span>
+          <div className="relative mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-slateMuted">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-emberAccent/50 bg-emberAccent/10 text-emberAccent">{index}</span>
+            <span className="h-px w-8 bg-emberAccent/60" aria-hidden="true" />
             <span>{eyebrow}</span>
           </div>
 
-          <h1 className="max-w-[13ch] font-display text-[clamp(2.9rem,5vw,5.25rem)] font-medium leading-[1.02] tracking-[-0.06em] text-alabaster">
+          <h1 className="relative font-editorial max-w-[15ch] text-[clamp(3.4rem,5.7vw,6.25rem)] leading-[0.98] tracking-[-0.045em] text-alabaster">
             {title}
           </h1>
 
           {lead && (
-            <p className="mt-7 max-w-[39rem] border-l-2 border-emberAccent/70 pl-5 text-base leading-[1.7] text-alabaster/80 md:text-lg">
+            <p className="relative mt-8 max-w-[39rem] border-l-2 border-emberAccent/70 pl-5 text-base leading-[1.7] text-alabaster/80 md:text-lg">
               {lead}
             </p>
           )}

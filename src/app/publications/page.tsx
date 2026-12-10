@@ -50,7 +50,7 @@ export default function PublicationsPage() {
         <div
           role="tablist"
           aria-label="Filter publications by category"
-          className="flex flex-wrap items-center gap-5"
+          className="flex flex-wrap items-center gap-2"
         >
           {FILTERS.map((f) => {
             const active = filter === f.id;
@@ -61,16 +61,13 @@ export default function PublicationsPage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(f.id)}
-                className={`relative pb-1 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
                   active
-                    ? "text-alabaster"
-                    : "text-slateMuted hover:text-alabaster/80"
+                    ? "border-emberAccent/60 bg-emberAccent/10 text-emberAccent"
+                    : "border-alabaster/15 text-slateMuted hover:border-alabaster/40 hover:text-alabaster"
                 }`}
               >
                 {f.label}
-                {active && (
-                  <span className="absolute inset-x-0 bottom-0 h-px bg-emberAccent" />
-                )}
               </button>
             );
           })}
@@ -121,7 +118,7 @@ export default function PublicationsPage() {
 
               {/* Right Column: Title, Authors, Venue, Abstract & Actions */}
               <div className="md:col-span-9">
-                <h2 className="font-display text-xl font-normal leading-snug tracking-tight text-alabaster md:text-[1.4rem]">
+                <h2 className="font-editorial text-[clamp(1.7rem,2.7vw,2.2rem)] leading-[1.08] tracking-tight text-alabaster">
                   {pub.title}
                 </h2>
 

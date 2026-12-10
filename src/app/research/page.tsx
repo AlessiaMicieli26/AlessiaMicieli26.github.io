@@ -28,7 +28,7 @@ export default function ResearchPage() {
       {/* Quick jump index */}
       <nav
         aria-label="Research topics index"
-        className="mb-12 flex flex-wrap gap-x-6 gap-y-2 border-b border-alabaster/12 pb-6"
+        className="mb-12 flex flex-wrap gap-2 border-b border-alabaster/12 pb-7"
       >
         {RESEARCH_DIRECTIONS.map((dir) => (
           <a
@@ -37,7 +37,7 @@ export default function ResearchPage() {
             onClick={() => {
               setExpandedId(dir.id);
             }}
-            className="font-mono text-[11px] uppercase tracking-[0.12em] text-slateMuted transition-colors hover:text-emberAccent"
+            className="rounded-full border border-alabaster/15 bg-surface/65 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-slateMuted transition-colors hover:border-emberAccent/50 hover:text-emberAccent"
           >
             <span className="mr-1.5 text-alabaster/35">{dir.index}</span>
             {dir.title}
@@ -60,7 +60,7 @@ export default function ResearchPage() {
             <article
               key={dir.id}
               id={dir.id}
-              className="scroll-mt-28 py-8 transition-colors"
+              className="scroll-mt-28 py-8 transition-colors md:py-10"
             >
               <button
                 type="button"
@@ -73,7 +73,7 @@ export default function ResearchPage() {
                     DIR {dir.index}
                   </span>
                   <div className="md:col-span-10">
-                    <h2 className="font-display text-2xl font-normal tracking-tight text-alabaster transition-colors group-hover:text-emberAccent md:text-[1.65rem]">
+                    <h2 className="font-editorial text-[clamp(2rem,3vw,2.65rem)] leading-[1.05] tracking-tight text-alabaster transition-colors group-hover:text-emberAccent">
                       {dir.title}
                     </h2>
                     <p className="mt-1 font-mono text-xs text-slateMuted">
@@ -82,7 +82,7 @@ export default function ResearchPage() {
                   </div>
                 </div>
 
-                <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center border border-alabaster/15 text-slateMuted transition-colors group-hover:border-emberAccent/60 group-hover:text-emberAccent">
+                <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-alabaster/25 bg-alabaster/[0.04] text-slateMuted transition-colors group-hover:border-emberAccent/60 group-hover:text-emberAccent">
                   {isOpen ? <Minus size={13} /> : <Plus size={13} />}
                 </span>
               </button>

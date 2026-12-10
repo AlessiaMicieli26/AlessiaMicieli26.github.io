@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { NAV_SECTIONS } from "@/lib/sculptureConfig";
 import { usePortfolioStore } from "@/store/portfolioStore";
 
@@ -17,14 +17,8 @@ export function SiteHeader() {
   const currentMeta = NAV_SECTIONS.find((s) => s.id === activeSection);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${
-        isHome
-          ? "bg-obsidian/45 backdrop-blur-xl"
-          : "border-b border-alabaster/10 bg-obsidian/90 backdrop-blur-xl"
-      }`}
-    >
-      <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between px-5 md:h-20 md:px-10">
+    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 md:px-5 md:pt-4">
+      <div className="mx-auto flex h-[4.5rem] max-w-[1480px] items-center justify-between rounded-2xl border border-alabaster/15 bg-obsidian/85 px-5 shadow-[0_20px_60px_rgba(0,0,0,0.28)] backdrop-blur-2xl md:h-[4.75rem] md:px-7">
         {/* Left: Wordmark & active section index */}
         <div className="flex items-center gap-5">
           <Link
@@ -36,40 +30,18 @@ export function SiteHeader() {
             className="group flex items-center gap-3 focus-visible:outline-emberAccent"
             aria-label="Alessia Micieli — Return to homepage sculpture"
           >
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-emberAccent shadow-[0_0_16px_rgba(221,122,74,0.4)]" />
-            <span className="font-display text-sm font-semibold tracking-[0.12em] text-alabaster md:text-base">
-              ALESSIA MICIELI
-            </span>
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-emberAccent shadow-[0_0_18px_rgba(221,122,74,0.55)]" />
+            <span className="font-display text-sm font-semibold tracking-[-0.02em] text-alabaster md:text-base">Alessia Micieli<span className="text-emberAccent">.</span></span>
           </Link>
 
-          {currentMeta && (
-            <span className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-slateMuted sm:inline-flex">
-              <span className="text-alabaster/25">/</span>
-              <span className="text-emberAccent">{currentMeta.index}</span>
-              <span className="text-alabaster/80">{currentMeta.label}</span>
-            </span>
-          )}
+          {currentMeta && <span className="hidden border-l border-alabaster/15 pl-5 font-mono text-xs uppercase tracking-[0.1em] text-slateMuted xl:inline">{currentMeta.label}</span>}
         </div>
 
         {/* Right: Accessible conventional navigation + dynamic Home button on inner pages */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-5 lg:flex"
+          className="hidden items-center gap-1 lg:flex"
         >
-          {!isHome && (
-            <Link
-              href="/"
-              onClick={() => setPreviewSection(null)}
-              className="group inline-flex items-center gap-1.5 border border-emberAccent/45 bg-emberAccent/[0.06] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-emberAccent transition-colors duration-200 hover:border-emberAccent hover:bg-emberAccent/15"
-            >
-              <ArrowLeft
-                size={11}
-                className="transition-transform group-hover:-translate-x-0.5"
-              />
-              <span>Home</span>
-            </Link>
-          )}
-
           {NAV_SECTIONS.map((item) => {
             const active = activeSection === item.id;
             return (
@@ -82,34 +54,24 @@ export function SiteHeader() {
                 onMouseLeave={() => {
                   if (isHome) setPreviewSection(null);
                 }}
-                className={`group relative py-1 font-mono text-xs uppercase tracking-[0.08em] transition-colors duration-200 ${
+                className={`rounded-full px-3 py-2 font-sans text-sm transition-colors duration-200 ${
                   active
-                    ? "text-alabaster"
-                    : "text-slateMuted hover:text-alabaster"
+                    ? "bg-alabaster/10 text-alabaster"
+                    : "text-slateMuted hover:bg-alabaster/[0.06] hover:text-alabaster"
                 }`}
                 aria-current={active ? "page" : undefined}
               >
-                <span className="mr-1.5 text-[10px] text-alabaster/35 transition-colors group-hover:text-emberAccent/80">
-                  {item.index}
-                </span>
                 {item.label}
-                <span
-                  className={`absolute inset-x-0 -bottom-0.5 h-px transition-all duration-300 ${
-                    active
-                      ? "bg-emberAccent opacity-100"
-                      : "bg-alabaster/40 opacity-0 group-hover:opacity-60"
-                  }`}
-                />
               </Link>
             );
           })}
 
-          <div className="h-3.5 w-px bg-alabaster/15" aria-hidden="true" />
+          <div className="mx-2 h-5 w-px bg-alabaster/15" aria-hidden="true" />
 
           <button
             type="button"
             onClick={() => setReducedMotion(!reducedMotion)}
-            className="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted transition-colors hover:text-alabaster"
+            className="rounded-full px-2 py-2 font-mono text-xs uppercase tracking-[0.06em] text-slateMuted transition-colors hover:text-alabaster"
             title="Toggle reduced motion"
             aria-pressed={reducedMotion}
           >
@@ -119,19 +81,6 @@ export function SiteHeader() {
 
         {/* Mobile bar: dynamic Home button + menu trigger */}
         <div className="flex items-center gap-2.5 lg:hidden">
-          {!isHome && (
-            <Link
-              href="/"
-              onClick={() => {
-                setPreviewSection(null);
-                setMobileMenuOpen(false);
-              }}
-              className="inline-flex items-center gap-1 border border-emberAccent/45 bg-emberAccent/[0.06] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-emberAccent"
-            >
-              <ArrowLeft size={11} />
-              <span>Home</span>
-            </Link>
-          )}
           <button
             type="button"
             onClick={() => setReducedMotion(!reducedMotion)}
@@ -143,7 +92,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center border border-alabaster/15 text-alabaster transition-colors hover:border-alabaster/40"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-alabaster/20 text-alabaster transition-colors hover:border-emberAccent"
             aria-label={
               mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
             }
@@ -156,7 +105,7 @@ export function SiteHeader() {
 
       {/* Mobile full-width navigation drawer */}
       {mobileMenuOpen && (
-        <div className="border-t border-alabaster/10 bg-obsidian px-5 py-6 lg:hidden">
+        <div className="mx-auto mt-2 max-w-[1480px] rounded-2xl border border-alabaster/15 bg-obsidian/95 px-5 py-5 shadow-2xl backdrop-blur-2xl lg:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col">
             <Link
               href="/"

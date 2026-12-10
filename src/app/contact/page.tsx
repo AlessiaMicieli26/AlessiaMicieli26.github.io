@@ -37,12 +37,12 @@ export default function ContactPage() {
       lead="Open to research collaborations, doctoral opportunities, visiting positions, and discussions around egocentric vision, multimodal AI, and human-centered systems."
     >
       {/* Direct Email Block */}
-      <section className="border-b border-alabaster/12 pb-10">
-        <span className="mono-label text-slateMuted">Direct Email</span>
+      <section className="relative overflow-hidden rounded-[1.75rem] border border-emberAccent/25 bg-[radial-gradient(circle_at_100%_0%,rgba(221,122,74,0.17),transparent_58%)] p-6 md:p-9">
+        <span className="mono-label text-emberAccent">Direct Email</span>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
           <a
             href={`mailto:${PROFILE.contact.email}`}
-            className="font-display text-2xl font-normal tracking-tight text-alabaster transition-colors hover:text-emberAccent sm:text-3xl"
+            className="font-editorial break-all text-[clamp(2rem,4vw,3.8rem)] leading-none tracking-tight text-alabaster transition-colors hover:text-emberAccent"
           >
             {PROFILE.contact.email}
           </a>
@@ -50,7 +50,7 @@ export default function ContactPage() {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex items-center gap-2 border border-alabaster/20 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-emberAccent hover:text-emberAccent"
+            className="inline-flex items-center gap-2 rounded-full border border-alabaster/25 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-alabaster transition-colors hover:border-emberAccent hover:text-emberAccent"
           >
             {copied ? (
               <>

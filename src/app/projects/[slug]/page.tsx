@@ -71,7 +71,7 @@ export default async function ProjectDetailPage({
             <span>{project.domain}</span>
           </div>
 
-          <h1 className="mt-6 max-w-[13ch] font-display text-[clamp(3rem,5.5vw,5.5rem)] font-medium leading-[1.02] tracking-[-0.06em] text-alabaster">
+          <h1 className="font-editorial mt-6 max-w-[15ch] text-[clamp(3.5rem,5.7vw,6.25rem)] leading-[0.98] tracking-[-0.045em] text-alabaster">
             {project.title}
           </h1>
 

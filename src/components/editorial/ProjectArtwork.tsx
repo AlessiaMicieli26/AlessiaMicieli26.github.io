@@ -18,7 +18,7 @@ export function ProjectArtwork({
       aria-label={`Conceptual illustration of ${title}`}
       className={`relative isolate aspect-[16/10] overflow-hidden bg-[#1d1513] ${className}`}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_65%_35%,rgba(221,122,74,0.19),transparent_45%)]" />
+      <div className="artwork-glow pointer-events-none absolute inset-0" />
       <svg
         viewBox="0 0 600 375"
         preserveAspectRatio="xMidYMid slice"
