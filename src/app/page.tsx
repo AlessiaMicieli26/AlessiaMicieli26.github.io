@@ -8,6 +8,7 @@ import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
 import { ProjectCard } from "@/components/editorial/ProjectCard";
 import { ProjectArtwork } from "@/components/editorial/ProjectArtwork";
+import { getProjectPalette } from "@/lib/projectPalette";
 import {
   azimuthToNavSection,
   NAV_SECTIONS,
@@ -203,17 +204,17 @@ export default function HomePage() {
           </div>
           <Link href="/projects" className="rounded-full border border-alabaster/30 px-5 py-3 text-sm text-alabaster transition-colors hover:border-emberAccent hover:text-emberAccent">View all projects</Link>
         </div>
-        <Link href={`/projects/${FEATURED_PROJECTS[0].slug}`} className="group grid overflow-hidden rounded-[1.75rem] border border-alabaster/15 bg-surface transition-colors hover:border-emberAccent/55 lg:grid-cols-[1.15fr_0.85fr]">
-          <ProjectArtwork kind={FEATURED_PROJECTS[0].visualPlate.diagramType} title={FEATURED_PROJECTS[0].title} className="min-h-[270px] border-b border-alabaster/10 lg:h-full lg:aspect-auto lg:border-b-0 lg:border-r" />
+        <Link href={`/projects/${FEATURED_PROJECTS[0].slug}`} className="group grid overflow-hidden rounded-[1.75rem] border border-alabaster/15 bg-surface transition-colors hover:border-[var(--project-accent)] lg:grid-cols-[1.15fr_0.85fr]" style={{ "--project-accent": getProjectPalette(FEATURED_PROJECTS[0].slug).primary } as React.CSSProperties}>
+          <ProjectArtwork kind={FEATURED_PROJECTS[0].visualPlate.diagramType} title={FEATURED_PROJECTS[0].title} slug={FEATURED_PROJECTS[0].slug} className="min-h-[270px] border-b border-alabaster/10 lg:h-full lg:aspect-auto lg:border-b-0 lg:border-r" />
           <div className="flex flex-col justify-between p-6 md:p-9 lg:p-12">
             <div>
-              <p className="mono-label text-emberAccent">Featured research · Sign language</p>
+              <p className="mono-label text-[var(--project-accent)]">Featured research · Sign language</p>
               <h3 className="font-editorial mt-7 text-[clamp(3.5rem,5vw,6rem)] italic leading-[0.94] tracking-[-0.05em] text-alabaster">{FEATURED_PROJECTS[0].title}</h3>
               <p className="mt-6 max-w-[27rem] text-lg leading-relaxed text-alabaster/75">{FEATURED_PROJECTS[0].tagline}</p>
             </div>
             <div className="mt-10 flex items-end justify-between gap-5 border-t border-alabaster/15 pt-5">
               <div><span className="block font-mono text-xs uppercase tracking-[0.1em] text-slateMuted">{FEATURED_PROJECTS[0].metrics[0].label}</span><span className="mt-1 block font-display text-2xl text-alabaster">{FEATURED_PROJECTS[0].metrics[0].value}</span></div>
-              <span className="rounded-full border border-alabaster/25 px-4 py-2 text-sm text-alabaster transition-colors group-hover:border-emberAccent group-hover:bg-emberAccent group-hover:text-obsidian">View project</span>
+              <span className="rounded-full border border-alabaster/25 px-4 py-2 text-sm text-alabaster transition-colors group-hover:border-[var(--project-accent)] group-hover:bg-[var(--project-accent)] group-hover:text-obsidian">View project</span>
             </div>
           </div>
         </Link>

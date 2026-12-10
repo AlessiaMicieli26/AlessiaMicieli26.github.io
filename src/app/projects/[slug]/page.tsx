@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getProjectBySlug, PROJECTS } from "@/data/projects";
 import { PUBLICATIONS } from "@/data/publications";
 import { RESEARCH_DIRECTIONS } from "@/data/research";
+import { getProjectPalette } from "@/lib/projectPalette";
 import { ProjectVisualPlate } from "@/components/editorial/ProjectVisualPlate";
 import { ProjectArtwork } from "@/components/editorial/ProjectArtwork";
 import { CitationBox } from "@/components/editorial/CitationBox";
@@ -47,10 +48,11 @@ export default async function ProjectDetailPage({
   const linkedTopics = RESEARCH_DIRECTIONS.filter((dir) =>
     project.relatedTopics.includes(dir.id)
   );
+  const palette = getProjectPalette(project.slug);
 
   return (
     <div className="pointer-events-none mx-auto w-full max-w-[1440px] px-5 pb-24 pt-28 md:px-10 md:pb-32 md:pt-36">
-      <div className="pointer-events-auto w-full lg:w-[72%] xl:w-[68%]">
+      <div className="pointer-events-auto w-full lg:w-[72%] xl:w-[68%]" style={{ "--project-accent": palette.primary, "--project-secondary": palette.secondary } as React.CSSProperties}>
         {/* Back link */}
         <Link
           href="/projects"
@@ -66,12 +68,12 @@ export default async function ProjectDetailPage({
         {/* Project Header */}
         <header className="mt-8 border-b border-alabaster/15 pb-10">
           <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-slateMuted">
-            <span className="text-emberAccent">PROJECT {project.index}</span>
+            <span className="rounded-full border border-[var(--project-accent)] px-3 py-1 text-[var(--project-accent)]">PROJECT {project.index}</span>
             <span className="text-alabaster/25">/</span>
             <span>{project.domain}</span>
           </div>
 
-          <h1 className="font-editorial mt-6 max-w-[15ch] text-[clamp(3.5rem,5.7vw,6.25rem)] leading-[0.98] tracking-[-0.045em] text-alabaster">
+          <h1 className="font-editorial mt-6 max-w-[15ch] text-[clamp(3.5rem,5.7vw,6.25rem)] leading-[0.98] tracking-[-0.045em] text-alabaster drop-shadow-[0_8px_35px_rgba(0,0,0,0.45)]">
             {project.title}
           </h1>
 
@@ -137,8 +139,8 @@ export default async function ProjectDetailPage({
           </div>
         </header>
 
-        <figure className="mt-8 overflow-hidden rounded-2xl border border-alabaster/15 bg-surface">
-          <ProjectArtwork kind={project.visualPlate.diagramType} title={project.title} />
+        <figure className="mt-8 overflow-hidden rounded-[1.75rem] border border-[var(--project-accent)] bg-surface">
+          <ProjectArtwork kind={project.visualPlate.diagramType} title={project.title} slug={project.slug} />
           <figcaption className="border-t border-alabaster/10 px-5 py-3 text-sm text-slateMuted">
             Conceptual visualization of {project.title}. The technical architecture is shown below.
           </figcaption>
@@ -154,7 +156,7 @@ export default async function ProjectDetailPage({
               } ${idx > 0 ? "border-t border-alabaster/12 sm:border-t-0 sm:pl-6" : ""}`}
             >
               <dt className="mono-label text-slateMuted">{metric.label}</dt>
-              <dd className="mt-2 font-display text-2xl text-alabaster">
+              <dd className="mt-2 font-editorial text-3xl text-[var(--project-accent)]">
                 {metric.value}
               </dd>
               <dd className="mt-1 text-xs leading-relaxed text-slateMuted">

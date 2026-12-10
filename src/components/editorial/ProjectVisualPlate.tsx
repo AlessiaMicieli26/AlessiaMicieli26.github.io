@@ -5,9 +5,9 @@ import { ProjectVisualPlate as VisualPlateData } from "@/data/projects";
 
 export function ProjectVisualPlate({ plate }: { plate: VisualPlateData }) {
   return (
-    <figure className="border border-alabaster/15 bg-surface/80 p-5 md:p-7">
+    <figure className="rounded-2xl border border-[var(--project-accent)] bg-surface/90 p-5 md:p-7">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-alabaster/10 pb-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-emberAccent">
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--project-accent)]">
           {plate.code}
         </span>
         <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
@@ -73,7 +73,7 @@ function SignItSkeletonDiagram() {
       <text
         x="245"
         y="24"
-        fill="#DD7A4A"
+        fill="var(--project-accent)"
         fontSize="9"
         fontFamily="var(--font-ibm-plex-mono)"
       >
@@ -85,7 +85,7 @@ function SignItSkeletonDiagram() {
         width="205"
         height="152"
         fill="#0D0B0B"
-        stroke="rgba(221,122,74,0.35)"
+        stroke="color-mix(in srgb, var(--project-accent) 35%, transparent)"
       />
       <g stroke="rgba(245,237,230,0.45)" strokeWidth="1.2" fill="none">
         <ellipse cx="348" cy="76" rx="16" ry="20" strokeDasharray="2 2" />
@@ -93,8 +93,8 @@ function SignItSkeletonDiagram() {
         <line x1="306" y1="112" x2="390" y2="112" />
         <line x1="306" y1="112" x2="314" y2="176" />
         <line x1="390" y1="112" x2="382" y2="176" />
-        <polyline points="306,112 284,142 308,130" stroke="#DD7A4A" />
-        <polyline points="390,112 412,138 386,118" stroke="#DD7A4A" />
+        <polyline points="306,112 284,142 308,130" stroke="var(--project-accent)" />
+        <polyline points="390,112 412,138 386,118" stroke="var(--project-accent)" />
       </g>
       {[
         [342, 72],
@@ -116,7 +116,7 @@ function SignItSkeletonDiagram() {
           cx={cx}
           cy={cy}
           r={idx >= 7 ? 2.6 : 2.1}
-          fill={idx >= 7 ? "#DD7A4A" : "#F5EDE6"}
+          fill={idx >= 7 ? "var(--project-accent)" : "#F5EDE6"}
         />
       ))}
 
@@ -127,7 +127,7 @@ function SignItSkeletonDiagram() {
         y2="112"
         stroke="rgba(245,237,230,0.35)"
       />
-      <polygon points="495,108 503,112 495,116" fill="#DD7A4A" />
+      <polygon points="495,108 503,112 495,116" fill="var(--project-accent)" />
 
       <rect
         x="508"
@@ -167,7 +167,7 @@ function SignItSkeletonDiagram() {
       <text
         x="522"
         y="132"
-        fill="#DD7A4A"
+        fill="var(--project-accent)"
         fontSize="9"
         fontFamily="var(--font-inter)"
       >
@@ -240,14 +240,14 @@ function EchoLensDiagram() {
                 y="42"
                 width={box.w}
                 height="96"
-                fill={active ? "rgba(221,122,74,0.08)" : "#0D0B0B"}
-                stroke={active ? "#DD7A4A" : "rgba(245,237,230,0.2)"}
+                fill={active ? "color-mix(in srgb, var(--project-accent) 8%, transparent)" : "#0D0B0B"}
+                stroke={active ? "var(--project-accent)" : "rgba(245,237,230,0.2)"}
                 strokeWidth={active ? 1.5 : 1}
               />
               <text
                 x={box.x + 12}
                 y="76"
-                fill={active ? "#DD7A4A" : "#F5EDE6"}
+                fill={active ? "var(--project-accent)" : "#F5EDE6"}
                 fontSize="9.5"
                 fontFamily="var(--font-ibm-plex-mono)"
               >
@@ -273,7 +273,7 @@ function EchoLensDiagram() {
                   />
                   <polygon
                     points={`${box.x + box.w + 15},86 ${box.x + box.w + 21},90 ${box.x + box.w + 15},94`}
-                    fill="#DD7A4A"
+                    fill="var(--project-accent)"
                   />
                 </>
               )}
@@ -285,10 +285,10 @@ function EchoLensDiagram() {
         <path
           d="M 626 138 L 626 172 L 96 172 L 96 142"
           fill="none"
-          stroke="rgba(221,122,74,0.45)"
+          stroke="color-mix(in srgb, var(--project-accent) 45%, transparent)"
           strokeDasharray="4 4"
         />
-        <polygon points="92,145 96,138 100,145" fill="#DD7A4A" />
+        <polygon points="92,145 96,138 100,145" fill="var(--project-accent)" />
         <text
           x="360"
           y="165"
@@ -302,7 +302,7 @@ function EchoLensDiagram() {
       </svg>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-alabaster/10 pt-3 font-mono text-[11px]">
-        <span className="text-emberAccent">{stages[stage].title}</span>
+        <span className="text-[var(--project-accent)]">{stages[stage].title}</span>
         <span className="text-alabaster/80">{stages[stage].detail}</span>
       </div>
     </div>
@@ -340,12 +340,12 @@ function PhoenixDiagram() {
               width="120"
               height="68"
               fill="#0D0B0B"
-              stroke={i === 3 ? "#DD7A4A" : "rgba(245,237,230,0.2)"}
+              stroke={i === 3 ? "var(--project-accent)" : "rgba(245,237,230,0.2)"}
             />
             <text
               x={step.x + 10}
               y="52"
-              fill={i === 3 ? "#DD7A4A" : "#F5EDE6"}
+              fill={i === 3 ? "var(--project-accent)" : "#F5EDE6"}
               fontSize="9"
               fontFamily="var(--font-ibm-plex-mono)"
             >
@@ -387,13 +387,13 @@ function PhoenixDiagram() {
                 y="124"
                 width="156"
                 height="54"
-                fill={active ? "rgba(221,122,74,0.08)" : "#0D0B0B"}
-                stroke={active ? "#DD7A4A" : "rgba(245,237,230,0.14)"}
+                fill={active ? "color-mix(in srgb, var(--project-accent) 8%, transparent)" : "#0D0B0B"}
+                stroke={active ? "var(--project-accent)" : "rgba(245,237,230,0.14)"}
               />
               <text
                 x={x + 10}
                 y="144"
-                fill={active ? "#DD7A4A" : "#F5EDE6"}
+                fill={active ? "var(--project-accent)" : "#F5EDE6"}
                 fontSize="9.5"
                 fontFamily="var(--font-ibm-plex-mono)"
               >
@@ -442,12 +442,12 @@ function EventHorizonDiagram() {
             width="154"
             height="84"
             fill="#0D0B0B"
-            stroke={idx === 2 ? "#DD7A4A" : "rgba(245,237,230,0.2)"}
+            stroke={idx === 2 ? "var(--project-accent)" : "rgba(245,237,230,0.2)"}
           />
           <text
             x={m.x + 12}
             y={m.y + 32}
-            fill={idx === 2 ? "#DD7A4A" : "#F5EDE6"}
+            fill={idx === 2 ? "var(--project-accent)" : "#F5EDE6"}
             fontSize="9.5"
             fontFamily="var(--font-ibm-plex-mono)"
           >
@@ -511,12 +511,12 @@ function SpokeLizardDiagram() {
             width="102"
             height="68"
             fill="#0D0B0B"
-            stroke={i === 2 || i === 3 ? "#DD7A4A" : "rgba(245,237,230,0.2)"}
+            stroke={i === 2 || i === 3 ? "var(--project-accent)" : "rgba(245,237,230,0.2)"}
           />
           <text
             x={n.x + 10}
             y="68"
-            fill={i === 2 || i === 3 ? "#DD7A4A" : "#F5EDE6"}
+            fill={i === 2 || i === 3 ? "var(--project-accent)" : "#F5EDE6"}
             fontSize="8.5"
             fontFamily="var(--font-ibm-plex-mono)"
           >
@@ -613,12 +613,12 @@ function YouTubeApiDiagram() {
         width="195"
         height="88"
         fill="#0D0B0B"
-        stroke="#DD7A4A"
+        stroke="var(--project-accent)"
       />
       <text
         x="276"
         y="62"
-        fill="#DD7A4A"
+        fill="var(--project-accent)"
         fontSize="9.5"
         fontFamily="var(--font-ibm-plex-mono)"
       >
