@@ -70,32 +70,24 @@ export function PersistentShell({ children }: { children: ReactNode }) {
         </AnimatePresence>
       </main>
 
-      {/* Interactive inner-page sculptural telemetry & return-to-origin control (Desktop) */}
+      {/* Inner-page sculpture guide follows the content so it never covers text. */}
       {!isHome && (
         <aside
           aria-label="Sculpture state and interaction guide"
-          className="fixed bottom-6 right-8 z-30 hidden flex-col items-end gap-2 lg:flex"
+          className="pointer-events-auto relative z-20 hidden border-t border-alabaster/15 bg-obsidian/95 px-10 py-5 lg:block"
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
-            {isDragging ? (
-              <span className="text-emberAccent">ROTATING SCULPTURE</span>
-            ) : (
-              <span>CLICK &amp; DRAG TO ROTATE</span>
-            )}
-          </p>
-
-          <div className="flex items-center gap-3 border border-alabaster/12 bg-obsidian/85 px-3.5 py-2 backdrop-blur-[2px]">
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-emberAccent/85" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/85">
-                {preset.geometryName}
-              </span>
-              <span className="text-alabaster/25">·</span>
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
-                {preset.materialName}
+                {isDragging ? <span className="text-emberAccent">ROTATING SCULPTURE</span> : "CLICK & DRAG TO ROTATE"}
               </span>
+              <div className="flex items-center gap-2 border-l border-alabaster/15 pl-5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emberAccent/85" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/85">{preset.geometryName}</span>
+                <span className="text-alabaster/25">·</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">{preset.materialName}</span>
+              </div>
             </div>
-            <span className="h-3 w-px bg-alabaster/15" aria-hidden="true" />
             <Link
               href="/"
               className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-alabaster/80 transition-colors hover:text-emberAccent"

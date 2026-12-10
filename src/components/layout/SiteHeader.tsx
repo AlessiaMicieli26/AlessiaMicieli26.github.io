@@ -30,8 +30,7 @@ export function SiteHeader() {
             className="group flex items-center gap-3 focus-visible:outline-emberAccent"
             aria-label="Alessia Micieli — Return to homepage sculpture"
           >
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-emberAccent shadow-[0_0_18px_rgba(221,122,74,0.55)]" />
-            <span className="font-display text-sm font-semibold tracking-[-0.02em] text-alabaster md:text-base">Alessia Micieli<span className="text-emberAccent">.</span></span>
+            <span className="font-editorial text-3xl italic leading-none tracking-[-0.08em] text-alabaster md:text-[2rem]">A<span className="text-emberAccent">M</span></span>
           </Link>
 
           {currentMeta && <span className="hidden border-l border-alabaster/15 pl-5 font-mono text-xs uppercase tracking-[0.1em] text-slateMuted xl:inline">{currentMeta.label}</span>}
