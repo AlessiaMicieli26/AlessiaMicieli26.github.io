@@ -90,7 +90,7 @@ export default function ResearchPage() {
               {/* Core Scientific Question (always visible for instant academic legibility) */}
               <div className="mt-5 grid grid-cols-1 md:grid-cols-12">
                 <div className="md:col-span-10 md:col-start-3">
-                  <blockquote className="border-l border-emberAccent/60 pl-4 font-display text-[15px] leading-relaxed text-alabaster/90">
+                  <blockquote className="border-l border-emberAccent/60 pl-4 font-display text-base leading-relaxed text-alabaster/90">
                     <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
                       Core Scientific Question
                     </span>
@@ -100,7 +100,7 @@ export default function ResearchPage() {
                   {/* Expanded methodological & linked detail */}
                   {isOpen && (
                     <div className="mt-7 space-y-6 pt-2">
-                      <p className="text-[15px] leading-[1.75] text-alabaster/80">
+                      <p className="text-base leading-[1.75] text-alabaster/80">
                         {dir.summary}
                       </p>
 

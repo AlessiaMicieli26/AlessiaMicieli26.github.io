@@ -73,7 +73,7 @@ export default function AboutPage() {
             </a>
           </div>
         </div>
-        <div className="space-y-5 text-[15px] leading-[1.75] text-alabaster/85 md:col-span-8">
+        <div className="space-y-5 text-base leading-[1.75] text-alabaster/85 md:col-span-8">
           {PROFILE.bioParagraphs.map((paragraph, i) => (
             <p key={i}>{paragraph}</p>
           ))}
@@ -92,7 +92,7 @@ export default function AboutPage() {
               <span className="font-mono text-xs text-emberAccent md:col-span-1">
                 0{idx + 1}
               </span>
-              <p className="text-[15px] leading-relaxed text-alabaster/85 md:col-span-11">
+              <p className="text-base leading-relaxed text-alabaster/85 md:col-span-11">
                 {item}
               </p>
             </div>

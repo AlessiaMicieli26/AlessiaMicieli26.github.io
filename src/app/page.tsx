@@ -5,26 +5,22 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MoveHorizontal } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { PROJECTS } from "@/data/projects";
+import { ProjectCard } from "@/components/editorial/ProjectCard";
 import {
   azimuthToNavSection,
   NAV_SECTIONS,
-  SCULPTURE_PRESETS,
 } from "@/lib/sculptureConfig";
 import { usePortfolioStore } from "@/store/portfolioStore";
 
-const RING_LABELS = [
-  { ring: 0, label: "RING 01 · ABOUT", href: "/about" },
-  { ring: 1, label: "RING 02 · RESEARCH", href: "/research" },
-  { ring: 2, label: "RING 03 · PUBLICATIONS", href: "/publications" },
-  { ring: 3, label: "RING 04 · PROJECTS", href: "/projects" },
-];
+const FEATURED_PROJECTS = PROJECTS.filter((project) =>
+  ["signit", "echolens", "project-phoenix-vision"].includes(project.slug)
+);
 
 export default function HomePage() {
   const router = useRouter();
   const azimuthDeg = usePortfolioStore((s) => s.azimuthDeg);
   const previewSection = usePortfolioStore((s) => s.previewSection);
-  const hoveredRing = usePortfolioStore((s) => s.hoveredRing);
-  const isDragging = usePortfolioStore((s) => s.isDragging);
   const setPreviewSection = usePortfolioStore((s) => s.setPreviewSection);
   const requestAzimuth = usePortfolioStore((s) => s.requestAzimuth);
 
@@ -32,12 +28,6 @@ export default function HomePage() {
   const alignedMeta = previewSection
     ? NAV_SECTIONS.find((s) => s.id === previewSection) ?? NAV_SECTIONS[0]
     : azimuthToNavSection(azimuthDeg);
-
-  const visualPreset = SCULPTURE_PRESETS[alignedMeta.id];
-  const hoveredRingInfo =
-    hoveredRing !== null
-      ? RING_LABELS.find((r) => r.ring === hoveredRing)
-      : null;
 
   // Keyboard navigation on the homepage: Left/Right rotates perspectives, Enter opens aligned section
   useEffect(() => {
@@ -74,6 +64,7 @@ export default function HomePage() {
   const formattedAzimuth = String(Math.round(azimuthDeg)).padStart(3, "0");
 
   return (
+    <>
     <section className="relative flex min-h-[100dvh] w-full flex-col justify-between px-5 pb-7 pt-28 md:px-10 md:pb-10 md:pt-32">
       {/* Top / Mid editorial identity block — restrained, generous negative space */}
       <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between gap-10 md:flex-row md:items-start">
@@ -96,46 +87,18 @@ export default function HomePage() {
             {PROFILE.supportingStatement}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/research" className="rounded-full bg-emberAccent px-5 py-3 text-sm font-medium text-obsidian transition-transform hover:-translate-y-0.5">Explore research</Link>
-            <Link href="/about" className="rounded-full border border-alabaster/30 bg-obsidian/50 px-5 py-3 text-sm font-medium text-alabaster transition-colors hover:border-alabaster">About me</Link>
+            <Link href="#selected-work" className="rounded-full bg-emberAccent px-5 py-3 text-sm font-medium text-obsidian transition-transform hover:-translate-y-0.5">Explore projects</Link>
+            <Link href="/research" className="rounded-full border border-alabaster/30 bg-obsidian/50 px-5 py-3 text-sm font-medium text-alabaster transition-colors hover:border-alabaster">Read the research</Link>
           </div>
         </div>
 
-        {/* Right Technical Readout — subtle sculpture telemetry & active configuration */}
-        <div className="mt-6 hidden flex-col items-end text-right md:flex md:pt-8">
-          <p className="mono-label text-slateMuted">OPTICAL INSTRUMENT · 04 RINGS</p>
-          <p className="mt-2 font-mono text-xs tracking-[0.08em] text-alabaster/95">
-            {visualPreset.geometryName}
-          </p>
-          <p className="mt-0.5 font-mono text-[11px] tracking-[0.06em] text-slateMuted">
-            {visualPreset.materialName}
-          </p>
+        <div className="min-h-[180px] md:hidden" aria-hidden="true" />
 
-          <div className="mt-5 flex items-center gap-3 border-t border-alabaster/10 pt-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
-              AZIMUTH
-            </span>
-            <span className="font-mono text-xs tabular-nums text-alabaster">
-              {formattedAzimuth}°
-            </span>
-          </div>
-
-          <div className="mt-3 min-h-[22px]">
-            {hoveredRingInfo ? (
-              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-emberAccent">
-                <span className="h-1.5 w-1.5 rounded-full bg-emberAccent" />
-                {hoveredRingInfo.label} · CLICK TO ENTER
-              </span>
-            ) : isDragging ? (
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-emberAccent">
-                ALIGNED · {alignedMeta.index} {alignedMeta.label}
-              </span>
-            ) : (
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted/80">
-                HOVER RING OR DRAG TO TRANSFORM
-              </span>
-            )}
-          </div>
+        {/* Quiet state caption keeps the sculpture as the visual focus. */}
+        <div className="hidden items-end gap-3 text-right md:flex md:flex-col md:pt-8">
+          <span className="mono-label text-slateMuted">Interactive sculpture</span>
+          <span className="font-display text-lg text-alabaster">{alignedMeta.label}</span>
+          <span className="font-mono text-xs tabular-nums text-slateMuted">{formattedAzimuth}° / 360°</span>
         </div>
       </div>
 
@@ -227,5 +190,31 @@ export default function HomePage() {
         </div>
       </div>
     </section>
+    <section id="selected-work" aria-labelledby="selected-work-title" className="pointer-events-auto relative z-20 scroll-mt-20 border-t border-alabaster/15 bg-obsidian/95 px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">
+          <div>
+            <p className="mono-label mb-4 text-emberAccent">Research in practice</p>
+            <h2 id="selected-work-title" className="max-w-[13ch] font-display text-[clamp(2.8rem,5vw,5.25rem)] font-medium leading-[1.02] tracking-[-0.06em] text-alabaster">Selected work.</h2>
+            <p className="mt-5 max-w-[42rem] text-base leading-relaxed text-alabaster/70 md:text-lg">Three projects spanning inclusive communication, wearable assistance, and visual restoration.</p>
+          </div>
+          <Link href="/projects" className="rounded-full border border-alabaster/30 px-5 py-3 text-sm text-alabaster transition-colors hover:border-emberAccent hover:text-emberAccent">View all projects</Link>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {FEATURED_PROJECTS.map((project) => <ProjectCard key={project.slug} project={project} />)}
+        </div>
+        <div className="mt-20 flex flex-col gap-6 border-t border-alabaster/15 pt-10 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="mono-label text-emberAccent">The next perspective</p>
+            <h2 className="mt-4 max-w-[18ch] font-display text-3xl leading-tight tracking-[-0.04em] text-alabaster md:text-5xl">Curious about the work behind the images?</h2>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/research" className="rounded-full border border-alabaster/30 px-5 py-3 text-sm text-alabaster transition-colors hover:border-emberAccent hover:text-emberAccent">Research directions</Link>
+            <Link href="/contact" className="rounded-full bg-emberAccent px-5 py-3 text-sm font-medium text-obsidian transition-transform hover:-translate-y-0.5">Get in touch</Link>
+          </div>
+        </div>
+      </div>
+    </section>
+    </>
   );
 }

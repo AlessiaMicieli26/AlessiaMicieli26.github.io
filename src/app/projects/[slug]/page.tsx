@@ -6,6 +6,7 @@ import { getProjectBySlug, PROJECTS } from "@/data/projects";
 import { PUBLICATIONS } from "@/data/publications";
 import { RESEARCH_DIRECTIONS } from "@/data/research";
 import { ProjectVisualPlate } from "@/components/editorial/ProjectVisualPlate";
+import { ProjectArtwork } from "@/components/editorial/ProjectArtwork";
 import { CitationBox } from "@/components/editorial/CitationBox";
 
 export function generateStaticParams() {
@@ -49,7 +50,7 @@ export default async function ProjectDetailPage({
 
   return (
     <div className="pointer-events-none mx-auto w-full max-w-[1440px] px-5 pb-24 pt-28 md:px-10 md:pb-32 md:pt-36">
-      <div className="pointer-events-auto w-full lg:w-[64%] xl:w-[62%]">
+      <div className="pointer-events-auto w-full lg:w-[72%] xl:w-[68%]">
         {/* Back link */}
         <Link
           href="/projects"
@@ -63,18 +64,18 @@ export default async function ProjectDetailPage({
         </Link>
 
         {/* Project Header */}
-        <header className="mt-7 border-b border-alabaster/15 pb-8">
+        <header className="mt-8 border-b border-alabaster/15 pb-10">
           <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-slateMuted">
             <span className="text-emberAccent">PROJECT {project.index}</span>
             <span className="text-alabaster/25">/</span>
             <span>{project.domain}</span>
           </div>
 
-          <h1 className="mt-4 font-display text-3xl font-normal tracking-editorial text-alabaster sm:text-5xl">
+          <h1 className="mt-6 max-w-[13ch] font-display text-[clamp(3rem,5.5vw,5.5rem)] font-medium leading-[1.02] tracking-[-0.06em] text-alabaster">
             {project.title}
           </h1>
 
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-alabaster/80 md:text-lg">
+          <p className="mt-6 max-w-[42rem] text-lg leading-relaxed text-alabaster/80 md:text-xl">
             {project.tagline}
           </p>
 
@@ -136,8 +137,15 @@ export default async function ProjectDetailPage({
           </div>
         </header>
 
+        <figure className="mt-8 overflow-hidden rounded-2xl border border-alabaster/15 bg-surface">
+          <ProjectArtwork kind={project.visualPlate.diagramType} title={project.title} />
+          <figcaption className="border-t border-alabaster/10 px-5 py-3 text-sm text-slateMuted">
+            Conceptual visualization of {project.title}. The technical architecture is shown below.
+          </figcaption>
+        </figure>
+
         {/* Key Quantitative / Structural Metrics */}
-        <dl className="grid grid-cols-1 border-b border-alabaster/12 sm:grid-cols-3">
+        <dl className="mt-8 grid grid-cols-1 border-y border-alabaster/12 sm:grid-cols-3">
           {project.metrics.map((metric, idx) => (
             <div
               key={metric.label}
@@ -163,7 +171,7 @@ export default async function ProjectDetailPage({
             <h2 className="mono-label text-slateMuted md:col-span-3 md:pt-1">
               01 / Overview
             </h2>
-            <p className="text-[15px] leading-[1.8] text-alabaster/85 md:col-span-9">
+            <p className="text-base leading-[1.8] text-alabaster/85 md:col-span-9">
               {project.overview}
             </p>
           </section>
@@ -174,7 +182,7 @@ export default async function ProjectDetailPage({
               02 / Research Problem
             </h2>
             <div className="border-l border-emberAccent/55 pl-5 md:col-span-9">
-              <p className="text-[15px] leading-[1.8] text-alabaster/90">
+              <p className="text-base leading-[1.8] text-alabaster/90">
                 {project.researchProblem}
               </p>
             </div>
@@ -187,7 +195,7 @@ export default async function ProjectDetailPage({
             </h2>
             <ol className="space-y-4 md:col-span-9">
               {project.methodology.map((item, i) => (
-                <li key={i} className="flex items-start gap-3.5 text-[15px] leading-relaxed text-alabaster/85">
+                <li key={i} className="flex items-start gap-3.5 text-base leading-relaxed text-alabaster/85">
                   <span className="mt-0.5 font-mono text-xs text-emberAccent">
                     0{i + 1}
                   </span>
@@ -214,7 +222,7 @@ export default async function ProjectDetailPage({
               {project.personalContribution.map((item, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-3 text-[15px] leading-relaxed text-alabaster/85"
+                  className="flex items-start gap-3 text-base leading-relaxed text-alabaster/85"
                 >
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-emberAccent" />
                   <span>{item}</span>
@@ -245,7 +253,7 @@ export default async function ProjectDetailPage({
             <h2 className="mono-label text-slateMuted md:col-span-3 md:pt-1">
               07 / Results & Insights
             </h2>
-            <p className="text-[15px] leading-[1.8] text-alabaster/85 md:col-span-9">
+            <p className="text-base leading-[1.8] text-alabaster/85 md:col-span-9">
               {project.resultsSummary}
             </p>
           </section>
